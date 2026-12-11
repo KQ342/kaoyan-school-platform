@@ -1,0 +1,3468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考研院校信息查询平台</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #f0f3f7;
+      --bg-hover: #eef2f7;
+      --border: #d8dee6;
+      --border-light: #e7ecf2;
+      --text: #1c2430;
+      --text-secondary: #536071;
+      --text-muted: #7a8698;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-soft: rgba(21, 128, 61, 0.12);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.12);
+      --tag-985-bg: rgba(185, 28, 28, 0.1);
+      --tag-985-fg: #b91c1c;
+      --tag-211-bg: rgba(37, 99, 235, 0.1);
+      --tag-211-fg: #1d4ed8;
+      --tag-syl-bg: rgba(15, 118, 110, 0.11);
+      --tag-syl-fg: #0f766e;
+      --layer1-bg: #eef1f5;
+      --layer1-fg: #5c6675;
+      --layer2-bg: rgba(37, 99, 235, 0.12);
+      --layer2-fg: #1d4ed8;
+      --layer3-bg: rgba(21, 128, 61, 0.12);
+      --layer3-fg: #15803d;
+      --cred-official-bg: rgba(21, 128, 61, 0.12);
+      --cred-official-fg: #15803d;
+      --cred-media-bg: rgba(180, 83, 9, 0.13);
+      --cred-media-fg: #b45309;
+      --cred-social-bg: #e5e9f0;
+      --cred-social-fg: #5c6675;
+      --degree-pro-bg: rgba(124, 58, 237, 0.11);
+      --degree-pro-fg: #6d28d9;
+      --degree-aca-bg: rgba(15, 118, 110, 0.11);
+      --degree-aca-fg: #0f766e;
+      --topbar-h: 58px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --radius: 10px;
+      --radius-sm: 6px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f141b;
+      --bg-card: #161d27;
+      --bg-subtle: #1d2633;
+      --bg-hover: #222d3d;
+      --border: #2a3647;
+      --border-light: #222c3a;
+      --text: #e6edf5;
+      --text-secondary: #a5b2c4;
+      --text-muted: #7d8b9e;
+      --primary: #60a5fa;
+      --primary-hover: #93c5fd;
+      --primary-soft: rgba(96, 165, 250, 0.16);
+      --accent: #2dd4bf;
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --tag-985-bg: rgba(248, 113, 113, 0.16);
+      --tag-985-fg: #fca5a5;
+      --tag-211-bg: rgba(96, 165, 250, 0.16);
+      --tag-211-fg: #93c5fd;
+      --tag-syl-bg: rgba(45, 212, 191, 0.15);
+      --tag-syl-fg: #5eead4;
+      --layer1-bg: #232d3b;
+      --layer1-fg: #9aa8bc;
+      --layer2-bg: rgba(96, 165, 250, 0.18);
+      --layer2-fg: #93c5fd;
+      --layer3-bg: rgba(74, 222, 128, 0.18);
+      --layer3-fg: #86efac;
+      --cred-official-bg: rgba(74, 222, 128, 0.18);
+      --cred-official-fg: #86efac;
+      --cred-media-bg: rgba(251, 191, 36, 0.18);
+      --cred-media-fg: #fde68a;
+      --cred-social-bg: #273242;
+      --cred-social-fg: #9aa8bc;
+      --degree-pro-bg: rgba(167, 139, 250, 0.18);
+      --degree-pro-fg: #c4b5fd;
+      --degree-aca-bg: rgba(45, 212, 191, 0.16);
+      --degree-aca-fg: #5eead4;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: var(--topbar-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav a {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav a:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav a.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-pill {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    .nav-pill.warn {
+      background: var(--warn);
+      color: #fff;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 20px 88px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-subtle); text-decoration: none; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+    .btn-ghost:hover { background: var(--bg-subtle); color: var(--text); }
+    .btn-sm { padding: 4px 9px; font-size: 12px; }
+    .btn-danger { color: var(--danger); border-color: var(--danger-soft); background: var(--danger-soft); }
+
+    input[type="text"], input[type="search"], select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, input[type="search"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Cards & Panels */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .panel-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .tag-985 { background: var(--tag-985-bg); color: var(--tag-985-fg); }
+    .tag-211 { background: var(--tag-211-bg); color: var(--tag-211-fg); }
+    .tag-syl { background: var(--tag-syl-bg); color: var(--tag-syl-fg); }
+    .tag-plain { background: var(--bg-subtle); color: var(--text-secondary); }
+    .layer-1 { background: var(--layer1-bg); color: var(--layer1-fg); }
+    .layer-2 { background: var(--layer2-bg); color: var(--layer2-fg); }
+    .layer-3 { background: var(--layer3-bg); color: var(--layer3-fg); }
+    .line-national { background: var(--warn-soft); color: var(--warn); }
+    .line-school { background: var(--primary-soft); color: var(--primary); }
+    .line-college { background: var(--success-soft); color: var(--success); }
+    .tag-calc { background: var(--bg-subtle); color: var(--text-muted); font-weight: 500; margin-left: 4px; }
+    .cred-official { background: var(--cred-official-bg); color: var(--cred-official-fg); margin-left: 4px; }
+    .cred-media { background: var(--cred-media-bg); color: var(--cred-media-fg); margin-left: 4px; }
+    .cred-social { background: var(--cred-social-bg); color: var(--cred-social-fg); margin-left: 4px; }
+    .degree-pro { background: var(--degree-pro-bg); color: var(--degree-pro-fg); }
+    .degree-aca { background: var(--degree-aca-bg); color: var(--degree-aca-fg); }
+    .val-social { color: var(--text-muted); font-weight: 500; }
+
+    /* Favorite Star Button */
+    .fav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      min-height: 32px;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .fav-btn:hover { border-color: var(--warn); color: var(--warn); }
+    .fav-btn.active { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+
+    /* Search Sticky Bar & Mobile Filter Drawer */
+    .search-sticky-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .search-sticky-bar input[type="search"] {
+      flex: 1;
+      min-width: 0;
+    }
+    .mobile-filter-btn { display: none; }
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.48);
+    }
+    .drawer-overlay.open { display: block; }
+    .filter-drawer-head {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .filter-drawer-foot {
+      display: none;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Quick-Add Search on Compare */
+    .quick-add-box { position: relative; min-width: 260px; flex: 1; max-width: 420px; }
+    .quick-add-box input { width: 100%; }
+    .quick-add-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      max-height: 300px;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      display: none;
+    }
+    .quick-add-dropdown.open { display: block; }
+    .quick-add-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: 0;
+      border-bottom: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .quick-add-item:hover { background: var(--bg-hover); }
+    .quick-add-item:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Bottom Navigation (Mobile only) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .bottom-nav a {
+      flex: 1;
+      min-height: 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      position: relative;
+    }
+    .bottom-nav a.active { color: var(--primary); font-weight: 700; }
+    .bottom-nav .bn-icon { font-size: 17px; line-height: 1.1; }
+    .bottom-nav .bn-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 22px);
+      font-size: 11px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Filter Bar */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 900px) {
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* School Grid & List */
+    .school-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .school-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    }
+    .school-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .school-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .school-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .school-name a { color: inherit; }
+    .school-name a:hover { color: var(--primary); text-decoration: none; }
+    .school-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .major-preview-list {
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .major-preview-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      background: var(--bg-subtle);
+      padding: 5px 8px;
+      border-radius: var(--radius-sm);
+    }
+    .major-preview-info {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .school-card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* List View Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.compare-table th:first-child,
+    table.compare-table td:first-child {
+      position: sticky;
+      left: 0;
+      background: var(--bg-card);
+      z-index: 2;
+      box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+    }
+    table.compare-table th:first-child {
+      background: var(--bg-subtle);
+      z-index: 3;
+    }
+    table.compare-table th:not(:first-child),
+    table.compare-table td:not(:first-child) {
+      min-width: 170px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tbody tr:hover { background: var(--bg-hover); }
+
+    /* Numbers & Sources Gatekeeper */
+    .num-val { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .src-link {
+      font-size: 11px;
+      margin-left: 4px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .na {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .na.warn {
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Major Detail Card */
+    .major-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .major-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .major-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .code-mono {
+      font-family: var(--mono);
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 16px;
+      margin-bottom: 12px;
+    }
+    .kv-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .subject-chip {
+      display: inline-block;
+      padding: 3px 8px;
+      margin: 2px 6px 2px 0;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+    }
+    .chart-box {
+      width: 100%;
+      height: 280px;
+      margin-top: 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .chart-box.tall { height: 340px; }
+
+    /* Compare Tray */
+    .compare-tray {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      box-shadow: var(--shadow-lg);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: calc(100vw - 32px);
+    }
+    .compare-tray.hidden { display: none; }
+    .compare-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .compare-label input { cursor: pointer; }
+
+    /* Banners & Alerts */
+    .banner {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+    .banner.warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .banner.success {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+    .banner.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Adjustments */
+    .adj-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+    .adj-card.archive {
+      opacity: 0.72;
+      background: var(--bg-subtle);
+      border-style: dashed;
+    }
+    .section-heading {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Stats Cards */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 70px;
+      right: 20px;
+      z-index: 60;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--text-muted);
+    }
+    .muted { color: var(--text-muted); }
+    .small { font-size: 12px; }
+    .code-mono, .src-link, a { overflow-wrap: anywhere; word-break: break-word; }
+
+    /* ========================
+     * Mobile-First Responsive (<= 768px)
+     * ======================== */
+    @media (max-width: 768px) {
+      :root { --topbar-h: 52px; }
+      html, body { font-size: 15px; }
+      .topbar-inner { padding: 0 12px; gap: 8px; }
+      .nav { display: none; }
+      .brand { font-size: 15px; }
+      .bottom-nav { display: flex; }
+
+      .container {
+        padding: 10px 12px 136px;
+        max-width: 100%;
+      }
+      .panel { padding: 12px 14px; margin-bottom: 12px; }
+      .major-card { padding: 14px; }
+
+      .small, .badge, .na, .src-link, th, td, .chip, .code-mono, .kv-label, .school-sub, .school-card-foot, .major-preview-item {
+        font-size: 14px;
+      }
+      input[type="text"], input[type="search"] {
+        font-size: 16px;
+        min-height: 44px;
+      }
+      select {
+        font-size: 14px;
+        min-height: 44px;
+        width: 100%;
+      }
+      .btn, .btn-sm, .chip, .fav-btn {
+        min-height: 44px;
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      .fav-btn { min-width: 44px; padding: 6px; }
+      .compare-label {
+        min-height: 44px;
+        padding: 4px 8px;
+        font-size: 14px;
+      }
+      .compare-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+
+      /* Sticky Search Bar */
+      .search-sticky-bar {
+        position: sticky;
+        top: var(--topbar-h);
+        z-index: 35;
+        background: var(--bg);
+        padding: 8px 0;
+        margin: -4px 0 8px;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .mobile-filter-btn { display: inline-flex; flex-shrink: 0; }
+      .desktop-view-toggle { display: none !important; }
+      .desktop-reset-btn { display: none !important; }
+
+      /* Bottom Sheet Filter Drawer */
+      #filterPanel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 80;
+        background: var(--bg-card);
+        border-top: 1px solid var(--border);
+        border-radius: 16px 16px 0 0;
+        padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+        max-height: 80vh;
+        overflow-y: auto;
+        transform: translateY(105%);
+        transition: transform 0.24s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      #filterPanel.open { transform: translateY(0); }
+      .filter-drawer-head { display: flex; }
+      .filter-drawer-foot { display: flex; }
+      .filter-drawer-foot .btn { flex: 1; }
+      .filter-grid { grid-template-columns: 1fr; gap: 10px; }
+
+      /* Cards single column on mobile */
+      .school-grid { grid-template-columns: 1fr; gap: 10px; }
+      .school-card { padding: 14px; gap: 8px; }
+      .school-card-row1 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .school-card-row2 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* Compare tray sits above bottom nav */
+      .compare-tray {
+        bottom: calc(66px + env(safe-area-inset-bottom));
+        width: calc(100vw - 24px);
+        justify-content: space-between;
+        border-radius: 12px;
+        padding: 8px 12px;
+      }
+
+      /* History table -> vertical cards on mobile */
+      table.history-table thead { display: none; }
+      table.history-table,
+      table.history-table tbody,
+      table.history-table tr,
+      table.history-table td {
+        display: block;
+        width: 100%;
+      }
+      table.history-table tr {
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        padding: 8px 12px;
+        margin-bottom: 10px;
+      }
+      table.history-table td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--border-light);
+        text-align: right;
+      }
+      table.history-table td:last-child { border-bottom: 0; }
+      table.history-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      table.history-table td.empty-cell {
+        display: block;
+        text-align: center;
+        padding: 14px 0;
+      }
+      table.history-table td.empty-cell::before { content: none; }
+
+      /* Compare table sticky column on mobile */
+      table.compare-table th:first-child,
+      table.compare-table td:first-child {
+        width: 112px;
+        min-width: 112px;
+        max-width: 124px;
+        white-space: normal;
+      }
+      table.compare-table th:not(:first-child),
+      table.compare-table td:not(:first-child) {
+        min-width: 160px;
+      }
+
+      .quick-add-box { max-width: 100%; width: 100%; }
+      .kv-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/schools">
+        <span class="brand-mark">研</span>
+        <span>考研院校信息查询平台</span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="主导航">
+        <a href="#/schools" data-route="schools">院校</a>
+        <a href="#/majors" data-route="majors">专业</a>
+        <a href="#/adjust" data-route="adjust">调剂</a>
+        <a href="#/compare" data-route="compare">对比 <span class="nav-pill" id="navCompareCount">0</span></a>
+        <a href="#/me" data-route="me">我的</a>
+        <a href="#/about" data-route="about">数据说明 <span class="nav-pill warn" id="navIssueCount" style="display:none;">0</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" id="themeToggle" title="切换深色/浅色主题">切换主题</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="empty-state">正在加载数据...</div>
+  </main>
+
+  <div class="drawer-overlay" id="filterOverlay"></div>
+
+  <div class="compare-tray hidden" id="compareTray">
+    <span class="small">已选 <strong id="trayCount">0</strong> / 4 个专业对比</span>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <a class="btn btn-primary btn-sm" href="#/compare">开始对比</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="trayClear">清空</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="底部导航">
+    <a href="#/schools" data-route="schools"><span class="bn-icon">🏛</span><span>院校</span></a>
+    <a href="#/majors" data-route="majors"><span class="bn-icon">📘</span><span>专业</span></a>
+    <a href="#/adjust" data-route="adjust"><span class="bn-icon">🔁</span><span>调剂</span></a>
+    <a href="#/compare" data-route="compare"><span class="bn-icon">⚖</span><span>对比</span><span class="bn-badge" id="bnCompareCount" style="display:none;">0</span></a>
+    <a href="#/me" data-route="me"><span class="bn-icon">★</span><span>我的</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+       * 1. 安全工具与常量
+       * ======================== */
+      function esc(val) {
+        if (val === null || val === undefined) return "";
+        return String(val)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(url) {
+        if (typeof url !== "string") return "";
+        var trimmed = url.trim();
+        if (!trimmed) return "";
+        try {
+          var parsed = new URL(trimmed);
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+        } catch (e) {
+          return "";
+        }
+        return "";
+      }
+
+      var SCORE_TYPE_META = {
+        national: { label: "国家线", cls: "line-national" },
+        school: { label: "学校复试线", cls: "line-school" },
+        college: { label: "学院（专业）复试线", cls: "line-college" }
+      };
+
+      var LAYER_META = {
+        1: { label: "①空壳", cls: "layer-1", desc: "仅有院校基本信息" },
+        2: { label: "②有专业目录", cls: "layer-2", desc: "已录入专业与考试科目" },
+        3: { label: "③有历年数据", cls: "layer-3", desc: "已录入带来源的历年分数线或报录数据" }
+      };
+
+      var VALID_CRED = { official: true, media: true, social: true };
+
+      var DISCIPLINES = [
+        // 理学（07）
+        { code: "0701", name: "数学", group: "理学（07）" },
+        { code: "0702", name: "物理学", group: "理学（07）" },
+        { code: "0703", name: "化学", group: "理学（07）" },
+        { code: "0704", name: "天文学", group: "理学（07）" },
+        { code: "0705", name: "地理学", group: "理学（07）" },
+        { code: "0706", name: "大气科学", group: "理学（07）" },
+        { code: "0707", name: "海洋科学", group: "理学（07）" },
+        { code: "0708", name: "地球物理学", group: "理学（07）" },
+        { code: "0709", name: "地质学", group: "理学（07）" },
+        { code: "0710", name: "生物学", group: "理学（07）" },
+        { code: "0711", name: "系统科学", group: "理学（07）" },
+        { code: "0712", name: "科学技术史", group: "理学（07）" },
+        { code: "0713", name: "生态学", group: "理学（07）" },
+        { code: "0714", name: "统计学", group: "理学（07）" },
+        // 工学（08）及理工交叉（14）
+        { code: "0801", name: "力学", group: "工学（08）" },
+        { code: "0802", name: "机械工程", group: "工学（08）" },
+        { code: "0803", name: "光学工程", group: "工学（08）" },
+        { code: "0804", name: "仪器科学与技术", group: "工学（08）" },
+        { code: "0805", name: "材料科学与工程", group: "工学（08）" },
+        { code: "0806", name: "冶金工程", group: "工学（08）" },
+        { code: "0807", name: "动力工程及工程热物理", group: "工学（08）" },
+        { code: "0808", name: "电气工程", group: "工学（08）" },
+        { code: "0809", name: "电子科学与技术", group: "工学（08）" },
+        { code: "0810", name: "信息与通信工程", group: "工学（08）" },
+        { code: "0811", name: "控制科学与工程", group: "工学（08）" },
+        { code: "0812", name: "计算机科学与技术", group: "工学（08）" },
+        { code: "0813", name: "建筑学", group: "工学（08）" },
+        { code: "0814", name: "土木工程", group: "工学（08）" },
+        { code: "0815", name: "水利工程", group: "工学（08）" },
+        { code: "0816", name: "测绘科学与技术", group: "工学（08）" },
+        { code: "0817", name: "化学工程与技术", group: "工学（08）" },
+        { code: "0818", name: "地质资源与地质工程", group: "工学（08）" },
+        { code: "0819", name: "矿业工程", group: "工学（08）" },
+        { code: "0820", name: "石油与天然气工程", group: "工学（08）" },
+        { code: "0821", name: "纺织科学与工程", group: "工学（08）" },
+        { code: "0822", name: "轻工技术与工程", group: "工学（08）" },
+        { code: "0823", name: "交通运输工程", group: "工学（08）" },
+        { code: "0824", name: "船舶与海洋工程", group: "工学（08）" },
+        { code: "0825", name: "航空宇航科学与技术", group: "工学（08）" },
+        { code: "0826", name: "兵器科学与技术", group: "工学（08）" },
+        { code: "0827", name: "核科学与技术", group: "工学（08）" },
+        { code: "0828", name: "农业工程", group: "工学（08）" },
+        { code: "0829", name: "林业工程", group: "工学（08）" },
+        { code: "0830", name: "环境科学与工程", group: "工学（08）" },
+        { code: "0831", name: "生物医学工程", group: "工学（08）" },
+        { code: "0832", name: "食品科学与工程", group: "工学（08）" },
+        { code: "0833", name: "城乡规划学", group: "工学（08）" },
+        { code: "0834", name: "风景园林学", group: "工学（08）" },
+        { code: "0835", name: "软件工程", group: "工学（08）" },
+        { code: "0836", name: "生物工程", group: "工学（08）" },
+        { code: "0837", name: "安全科学与工程", group: "工学（08）" },
+        { code: "0839", name: "网络空间安全", group: "工学（08）" },
+        { code: "1401", name: "集成电路科学与工程", group: "工学（08）" },
+        { code: "1404", name: "遥感科学与技术", group: "工学（08）" },
+        { code: "1405", name: "智能科学与技术", group: "工学（08）" },
+        { code: "1406", name: "纳米科学与工程", group: "工学（08）" }
+      ];
+
+      var DISCIPLINE_MAP = new Map();
+      DISCIPLINES.forEach(function (d) { DISCIPLINE_MAP.set(d.code, d); });
+
+      var SCI_ENG_MAP = {
+        "0772": "0801",
+        "0773": "0805",
+        "0774": "0809",
+        "0775": "0812",
+        "0776": "0830",
+        "0777": "0831"
+      };
+
+      var PRO_6_MAP = {
+        "085401": "0809", "085402": "0810", "085403": "1401", "085404": "0812",
+        "085405": "0835", "085406": "0811", "085407": "0804", "085408": "0803",
+        "085409": "0831", "085410": "1405", "085411": "0812", "085412": "0839",
+        "085501": "0802", "085502": "0802", "085503": "0825", "085504": "0825",
+        "085505": "0824", "085506": "0826", "085507": "0802", "085508": "0828", "085509": "0802",
+        "085601": "0805", "085602": "0817", "085603": "0806", "085604": "0821", "085605": "0829", "085606": "0822",
+        "085701": "0830", "085702": "0837", "085703": "0818", "085704": "0816", "085705": "0819", "085706": "0820",
+        "085801": "0808", "085802": "0807", "085803": "0827", "085804": "0825",
+        "085805": "0807", "085806": "0825", "085807": "0807", "085808": "0807",
+        "085901": "0814", "085902": "0815", "085903": "0824", "085904": "0828", "085905": "0814", "085906": "0814",
+        "086001": "0836", "086002": "0817", "086003": "0832", "086004": "0836",
+        "086101": "0823", "086102": "0823", "086103": "0823", "086104": "0823", "086105": "0823",
+        "085100": "0813", "085300": "0833", "086200": "0834"
+      };
+
+      var PRO_4_MAP = {
+        "0854": "0810", "0855": "0802", "0856": "0805", "0857": "0830",
+        "0858": "0807", "0859": "0814", "0860": "0836", "0861": "0823"
+      };
+
+      var STORAGE_THEME = "ky_platform_theme_v1";
+      var STORAGE_COMPARE = "ky_platform_compare_v1";
+      var STORAGE_FAV = "ky_platform_fav_v1";
+
+      /* ========================
+       * 2. 全局状态
+       * ======================== */
+      var validationIssues = [];
+      var validationIssueSet = new Set();
+      var chartsReady = false;
+      var chartInstances = [];
+      var schoolMap = new Map();
+      var schoolIndex = [];
+      var allMajorsIndex = [];
+      var currentRoute = { name: "schools", param: "", query: {} };
+
+      var filterState = {
+        q: "",
+        province: "",
+        level: "",
+        type: "",
+        layer: "",
+        discipline: "",
+        degree: "",
+        view: "card"
+      };
+
+      var majorsFilterState = {
+        q: "",
+        province: "",
+        level: "",
+        type: "",
+        layer: "",
+        discipline: "",
+        degree: "",
+        limit: 50
+      };
+
+      var adjFilterState = {
+        year: "",
+        province: "",
+        majorCode: "",
+        majorName: ""
+      };
+
+      var compareKeys = loadCompareKeys();
+      var favState = loadFavs();
+
+      /* ========================
+       * 3. 数据校验与派生计算
+       * ======================== */
+      function addValidationIssue(msg) {
+        if (!validationIssueSet.has(msg)) {
+          validationIssueSet.add(msg);
+          validationIssues.push(msg);
+        }
+      }
+
+      function hasValidSource(rec) {
+        return !!(rec && typeof rec.source === "string" && rec.source.trim() && safeUrl(rec.sourceUrl));
+      }
+
+      function hasValidCred(rec) {
+        return !!(rec && typeof rec.credibility === "string" && VALID_CRED[rec.credibility]);
+      }
+
+      function isFiniteNum(v) {
+        return typeof v === "number" && isFinite(v);
+      }
+
+      function inferDiscipline(major) {
+        if (major && typeof major.discipline === "string") {
+          var explicit = major.discipline.trim();
+          if (DISCIPLINE_MAP.has(explicit)) {
+            var ed = DISCIPLINE_MAP.get(explicit);
+            return { code: ed.code, name: ed.name, inferred: false };
+          }
+        }
+        var code = major && typeof major.code === "string" ? major.code.trim() : "";
+        var prefix4 = code.slice(0, 4);
+        if (prefix4 && DISCIPLINE_MAP.has(prefix4)) {
+          var d2 = DISCIPLINE_MAP.get(prefix4);
+          return { code: d2.code, name: d2.name, inferred: true };
+        }
+        if (prefix4 && SCI_ENG_MAP[prefix4]) {
+          var d3 = DISCIPLINE_MAP.get(SCI_ENG_MAP[prefix4]);
+          return { code: d3.code, name: d3.name, inferred: true };
+        }
+        if (code && PRO_6_MAP[code]) {
+          var d4 = DISCIPLINE_MAP.get(PRO_6_MAP[code]);
+          return { code: d4.code, name: d4.name, inferred: true };
+        }
+        if (prefix4 && PRO_4_MAP[prefix4]) {
+          var d5 = DISCIPLINE_MAP.get(PRO_4_MAP[prefix4]);
+          return { code: d5.code, name: d5.name, inferred: true };
+        }
+        return { code: "", name: "未归类", inferred: true };
+      }
+
+      function formatDiscipline(d) {
+        if (!d || !d.code) return "未归类";
+        return d.code + " " + d.name + (d.inferred ? "（平台归类）" : "");
+      }
+
+      function isProfessional(major) {
+        if (!major) return false;
+        if (major.degreeType === "professional") return true;
+        var code = typeof major.code === "string" ? major.code.trim() : "";
+        return code.indexOf("085") === 0 || code.indexOf("086") === 0;
+      }
+
+      function renderDegreeBadge(major) {
+        return isProfessional(major)
+          ? '<span class="badge degree-pro">专业学位</span>'
+          : '<span class="badge degree-aca">学术学位</span>';
+      }
+
+      function credBadge(rec) {
+        var c = rec && typeof rec.credibility === "string" ? rec.credibility.trim() : "";
+        if (c === "official") return '<span class="badge cred-official">官方</span>';
+        if (c === "media") return '<span class="badge cred-media">媒体</span>';
+        if (c === "social") return '<span class="badge cred-social">社交平台来源，未经官方核实</span>';
+        addValidationIssue("检测到缺失有效 credibility 字段（official/media/social）的记录。");
+        updateNavIssueBadge();
+        return '<span class="badge cred-social">可信度未标注</span>';
+      }
+
+      function computeMajorLayer(major) {
+        var hist = Array.isArray(major.history) ? major.history : [];
+        for (var j = 0; j < hist.length; j++) {
+          var h = hist[j];
+          if (
+            hasValidSource(h) &&
+            (isFiniteNum(h.scoreLine) || isFiniteNum(h.applicants) || isFiniteNum(h.admitted))
+          ) {
+            return 3;
+          }
+        }
+        return Array.isArray(major.subjects) && major.subjects.length > 0 ? 2 : 1;
+      }
+
+      function computeSchoolLayer(school) {
+        var majors = Array.isArray(school.majors) ? school.majors : [];
+        var best = 1;
+        for (var i = 0; i < majors.length; i++) {
+          var lv = computeMajorLayer(majors[i]);
+          if (lv > best) best = lv;
+          if (best === 3) return 3;
+        }
+        return best;
+      }
+
+      function getCurrentAdjustYear() {
+        if (typeof DB !== "undefined" && DB.meta && Number.isInteger(DB.meta.currentAdjustYear)) {
+          return DB.meta.currentAdjustYear;
+        }
+        var now = new Date();
+        var month = now.getMonth() + 1;
+        return month >= 9 ? now.getFullYear() + 1 : now.getFullYear();
+      }
+
+      function makeMajorKey(schoolId, major, idx) {
+        var code = major && major.code ? String(major.code) : "";
+        return schoolId + "|" + code + "|" + idx;
+      }
+
+      function resolveMajorByKey(key) {
+        var parts = String(key).split("|");
+        if (parts.length < 3) return null;
+        var schoolId = parts[0];
+        var idx = parseInt(parts[2], 10);
+        var school = schoolMap.get(schoolId);
+        if (!school || !Array.isArray(school.majors) || !school.majors[idx]) return null;
+        return { school: school, major: school.majors[idx], index: idx, key: key };
+      }
+
+      function validateDB() {
+        validationIssues = [];
+        validationIssueSet = new Set();
+        schoolMap = new Map();
+        schoolIndex = [];
+        allMajorsIndex = [];
+
+        if (typeof DB === "undefined" || !DB || !Array.isArray(DB.schools)) {
+          addValidationIssue("data.js 未正确加载或缺少 DB.schools 数组。");
+          return;
+        }
+
+        for (var i = 0; i < DB.schools.length; i++) {
+          var s = DB.schools[i];
+          if (!s || !s.id) {
+            addValidationIssue("第 " + (i + 1) + " 条院校记录缺少 id。");
+            continue;
+          }
+          if (schoolMap.has(s.id)) {
+            addValidationIssue("存在重复院校 id：" + s.id + "（" + (s.name || "") + "）");
+          } else {
+            schoolMap.set(s.id, s);
+          }
+
+          var majors = Array.isArray(s.majors) ? s.majors : [];
+          var discSet = new Set();
+          var degreeSet = new Set();
+          var searchChunks = [s.name || "", s.province || "", s.city || "", s.id || ""];
+
+          for (var j = 0; j < majors.length; j++) {
+            var m = majors[j];
+            var disc = inferDiscipline(m);
+            var isPro = isProfessional(m);
+            var degVal = isPro ? "professional" : "academic";
+            if (disc.code) discSet.add(disc.code);
+            degreeSet.add(degVal);
+
+            var dirText = Array.isArray(m.direction) ? m.direction.join(" ") : "";
+            var subText = Array.isArray(m.subjects) ? m.subjects.join(" ") : "";
+            searchChunks.push(m.code || "", m.name || "", m.college || "", disc.code, disc.name, dirText);
+
+            if (m.catalogSource && m.catalogSource.source && !hasValidCred(m.catalogSource)) {
+              addValidationIssue(s.name + " " + (m.code || m.name) + " 的招生目录来源缺少有效 credibility 字段。");
+            }
+
+            if (m.enrollPlan !== null && m.enrollPlan !== undefined) {
+              var epVal = typeof m.enrollPlan === "object" ? m.enrollPlan.value : m.enrollPlan;
+              if (epVal !== null && epVal !== undefined && epVal !== "") {
+                if (typeof m.enrollPlan !== "object" || !hasValidSource(m.enrollPlan)) {
+                  addValidationIssue(s.name + " " + (m.code || m.name) + " 的招生人数缺少有效来源（source/sourceUrl）。");
+                }
+                if (typeof m.enrollPlan !== "object" || !hasValidCred(m.enrollPlan)) {
+                  addValidationIssue(s.name + " " + (m.code || m.name) + " 的招生人数缺少有效 credibility 字段。");
+                }
+              }
+            }
+
+            var hist = Array.isArray(m.history) ? m.history : [];
+            for (var k = 0; k < hist.length; k++) {
+              var h = hist[k];
+              var hasAnyNum =
+                (h.scoreLine !== null && h.scoreLine !== undefined && h.scoreLine !== "") ||
+                (h.applicants !== null && h.applicants !== undefined && h.applicants !== "") ||
+                (h.admitted !== null && h.admitted !== undefined && h.admitted !== "");
+              if (hasAnyNum && !hasValidSource(h)) {
+                addValidationIssue(
+                  s.name + " " + (m.code || m.name) + "（" + (h.year || "未知年份") + "年）历年数据缺少有效来源（source/sourceUrl）。"
+                );
+              }
+              if (hasAnyNum && !hasValidCred(h)) {
+                addValidationIssue(
+                  s.name + " " + (m.code || m.name) + "（" + (h.year || "未知年份") + "年）历年数据缺少有效 credibility 字段。"
+                );
+              }
+              if (hasAnyNum && !h.updatedAt) {
+                addValidationIssue(
+                  s.name + " " + (m.code || m.name) + "（" + (h.year || "未知年份") + "年）历年数据缺少 updatedAt 日期。"
+                );
+              }
+            }
+
+            var mKey = makeMajorKey(s.id, m, j);
+            allMajorsIndex.push({
+              school: s,
+              major: m,
+              index: j,
+              key: mKey,
+              disc: disc,
+              degree: degVal,
+              layer: computeMajorLayer(m),
+              searchText: [
+                s.name || "", s.province || "", s.city || "",
+                m.code || "", m.name || "", m.college || "",
+                disc.code, disc.name, dirText, subText
+              ].join(" ").toLowerCase()
+            });
+          }
+
+          schoolIndex.push({
+            school: s,
+            layer: computeSchoolLayer(s),
+            disciplines: discSet,
+            degrees: degreeSet,
+            searchText: searchChunks.join(" ").toLowerCase()
+          });
+        }
+
+        var nLines = Array.isArray(DB.nationalLines) ? DB.nationalLines : [];
+        for (var n = 0; n < nLines.length; n++) {
+          var nl = nLines[n];
+          var hasNlNum =
+            (nl.total !== null && nl.total !== undefined && nl.total !== "") ||
+            (nl.single100 !== null && nl.single100 !== undefined && nl.single100 !== "") ||
+            (nl.singleOver100 !== null && nl.singleOver100 !== undefined && nl.singleOver100 !== "");
+          if (hasNlNum && !hasValidSource(nl)) {
+            addValidationIssue("国家线记录（" + (nl.year || "未知年份") + " " + (nl.discipline || "") + "）缺少有效来源。");
+          }
+          if (hasNlNum && !hasValidCred(nl)) {
+            addValidationIssue("国家线记录（" + (nl.year || "未知年份") + " " + (nl.discipline || "") + "）缺少有效 credibility 字段。");
+          }
+        }
+
+        var adjs = Array.isArray(DB.adjustments) ? DB.adjustments : [];
+        for (var a = 0; a < adjs.length; a++) {
+          var adj = adjs[a];
+          var label = (adj.schoolName || adj.schoolId || "第" + (a + 1) + "条调剂");
+          if (adj.schoolId && !schoolMap.has(adj.schoolId)) {
+            addValidationIssue("调剂记录“" + label + "”引用的 schoolId（" + adj.schoolId + "）在 DB.schools 中不存在。");
+          }
+          if (!Number.isInteger(adj.year)) {
+            addValidationIssue("调剂记录“" + label + "”缺少有效的整数年份（year）。");
+          }
+          if (!adj.publishedAt || !String(adj.publishedAt).trim()) {
+            addValidationIssue("调剂记录“" + label + "”缺少发布日期（publishedAt）。");
+          }
+          if (adj.quota !== null && adj.quota !== undefined && adj.quota !== "" && !hasValidSource(adj)) {
+            addValidationIssue("调剂记录“" + label + "”的调剂名额缺少有效来源（source/sourceUrl）。");
+          }
+          if ((adj.quota !== null && adj.quota !== undefined && adj.quota !== "") || hasValidSource(adj)) {
+            if (!hasValidCred(adj)) {
+              addValidationIssue("调剂记录“" + label + "”缺少有效 credibility 字段。");
+            }
+          }
+        }
+
+        updateNavIssueBadge();
+      }
+
+      /* ========================
+       * 4. 数字与来源守门人 num()
+       * ======================== */
+      function num(value, rec, unit) {
+        if (value === null || value === undefined || value === "") {
+          return '<span class="na">暂无公开数据</span>';
+        }
+        var url = rec ? safeUrl(rec.sourceUrl) : "";
+        var src = rec && typeof rec.source === "string" ? rec.source.trim() : "";
+        if (!src || !url) {
+          addValidationIssue("检测到未标注有效来源的数值字段，前端已拦截显示。");
+          updateNavIssueBadge();
+          return '<span class="na warn">来源缺失·不予显示</span>';
+        }
+        var dateText = rec.updatedAt || rec.publishedAt || "日期未注明";
+        var title = esc(src + " · " + dateText);
+        var suffix = unit ? esc(unit) : "";
+        var valCls = rec.credibility === "social" ? "num-val val-social" : "num-val";
+        return (
+          '<span class="' + valCls + '">' + esc(value) + suffix + '</span>' +
+          '<a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + title + '">[来源]</a>' +
+          credBadge(rec)
+        );
+      }
+
+      function renderRatio(row) {
+        if (!row) return '<span class="na">暂无公开数据</span>';
+        if (!isFiniteNum(row.applicants) || !isFiniteNum(row.admitted) || row.admitted <= 0) {
+          return '<span class="na">暂无公开数据</span>';
+        }
+        if (!hasValidSource(row)) {
+          addValidationIssue("检测到来源缺失的报录比计算字段，前端已拦截显示。");
+          updateNavIssueBadge();
+          return '<span class="na warn">来源缺失·不予显示</span>';
+        }
+        var ratio = (row.applicants / row.admitted).toFixed(2) + ":1";
+        var url = safeUrl(row.sourceUrl);
+        var title = esc(row.source.trim() + " · " + (row.updatedAt || "日期未注明"));
+        var valCls = row.credibility === "social" ? "num-val val-social" : "num-val";
+        return (
+          '<span class="' + valCls + '">' + esc(ratio) + '</span>' +
+          '<span class="badge tag-calc">计算值</span>' +
+          '<a class="src-link" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + title + '">[来源]</a>' +
+          credBadge(row)
+        );
+      }
+
+      function renderSourceCell(rec) {
+        if (!rec) return '<span class="na">暂无公开数据</span>';
+        var src = typeof rec.source === "string" ? rec.source.trim() : "";
+        var url = safeUrl(rec.sourceUrl);
+        if (src && url) {
+          return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(src) + '</a>' + credBadge(rec);
+        }
+        if (src) {
+          return '<span class="na warn">' + esc(src) + '（链接无效）</span>' + credBadge(rec);
+        }
+        return '<span class="na">暂无公开数据</span>';
+      }
+
+      function renderSchoolTags(tags) {
+        var arr = Array.isArray(tags) ? tags : [];
+        if (arr.length === 0) return '<span class="badge tag-plain">普通</span>';
+        return arr.map(function (t) {
+          var cls = "tag-plain";
+          if (t === "985") cls = "tag-985";
+          else if (t === "211") cls = "tag-211";
+          else if (t === "双一流") cls = "tag-syl";
+          return '<span class="badge ' + cls + '">' + esc(t) + '</span>';
+        }).join("");
+      }
+
+      function renderLayerBadge(layer) {
+        var meta = LAYER_META[layer] || LAYER_META[1];
+        return '<span class="badge ' + meta.cls + '" title="' + esc(meta.desc) + '">' + esc(meta.label) + '</span>';
+      }
+
+      /* ========================
+       * 5. 主题、收藏、Toast 与对比栏
+       * ======================== */
+      function initTheme() {
+        var saved = null;
+        try { saved = localStorage.getItem(STORAGE_THEME); } catch (e) {}
+        var theme = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        applyTheme(theme);
+        document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+      }
+
+      function toggleTheme() {
+        var cur = document.documentElement.getAttribute("data-theme") || "light";
+        var next = cur === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+        rerenderVisibleCharts();
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        var btn = document.getElementById("themeToggle");
+        if (btn) btn.textContent = theme === "dark" ? "浅色模式" : "深色模式";
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      function loadFavs() {
+        try {
+          var raw = localStorage.getItem(STORAGE_FAV);
+          if (raw) {
+            var obj = JSON.parse(raw);
+            if (obj && Array.isArray(obj.schools) && Array.isArray(obj.majors)) {
+              return { schools: obj.schools, majors: obj.majors };
+            }
+          }
+        } catch (e) {}
+        return { schools: [], majors: [] };
+      }
+
+      function saveFavs() {
+        try { localStorage.setItem(STORAGE_FAV, JSON.stringify(favState)); } catch (e) {}
+      }
+
+      function isSchoolFav(id) { return favState.schools.indexOf(id) >= 0; }
+      function isMajorFav(key) { return favState.majors.indexOf(key) >= 0; }
+
+      function toggleSchoolFav(id) {
+        var idx = favState.schools.indexOf(id);
+        if (idx >= 0) {
+          favState.schools.splice(idx, 1);
+          showToast("已取消收藏该院校");
+        } else {
+          favState.schools.push(id);
+          showToast("已收藏该院校");
+        }
+        saveFavs();
+        return idx < 0;
+      }
+
+      function toggleMajorFav(key) {
+        var idx = favState.majors.indexOf(key);
+        if (idx >= 0) {
+          favState.majors.splice(idx, 1);
+          showToast("已取消收藏该专业");
+        } else {
+          favState.majors.push(key);
+          showToast("已收藏该专业");
+        }
+        saveFavs();
+        return idx < 0;
+      }
+
+      function renderFavBtn(type, idOrKey) {
+        var active = type === "school" ? isSchoolFav(idOrKey) : isMajorFav(idOrKey);
+        var attr = type === "school" ? 'data-fav-school="' + esc(idOrKey) + '"' : 'data-fav-major="' + esc(idOrKey) + '"';
+        return '<button type="button" class="fav-btn' + (active ? ' active' : '') + '" ' + attr + ' aria-label="' + (active ? '取消收藏' : '收藏') + '" title="' + (active ? '取消收藏' : '收藏') + '">' + (active ? '★' : '☆') + '</button>';
+      }
+
+      function loadCompareKeys() {
+        try {
+          var raw = localStorage.getItem(STORAGE_COMPARE);
+          if (raw) {
+            var arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr.slice(0, 4);
+          }
+        } catch (e) {}
+        return [];
+      }
+
+      function saveCompareKeys() {
+        try { localStorage.setItem(STORAGE_COMPARE, JSON.stringify(compareKeys)); } catch (e) {}
+        updateCompareUI();
+      }
+
+      function toggleCompareKey(key, checkboxEl) {
+        var idx = compareKeys.indexOf(key);
+        if (idx >= 0) {
+          compareKeys.splice(idx, 1);
+          saveCompareKeys();
+          showToast("已从对比列表移除");
+        } else {
+          if (compareKeys.length >= 4) {
+            if (checkboxEl) checkboxEl.checked = false;
+            showToast("最多只能同时对比 4 个专业");
+            return false;
+          }
+          compareKeys.push(key);
+          saveCompareKeys();
+          showToast("已加入专业对比（" + compareKeys.length + "/4）");
+        }
+        return true;
+      }
+
+      function updateCompareUI() {
+        compareKeys = compareKeys.filter(function (k) { return !!resolveMajorByKey(k); });
+        var count = compareKeys.length;
+        var navEl = document.getElementById("navCompareCount");
+        if (navEl) navEl.textContent = String(count);
+        var bnEl = document.getElementById("bnCompareCount");
+        if (bnEl) {
+          bnEl.textContent = String(count);
+          bnEl.style.display = count > 0 ? "inline-block" : "none";
+        }
+        var tray = document.getElementById("compareTray");
+        var trayCount = document.getElementById("trayCount");
+        if (trayCount) trayCount.textContent = String(count);
+        if (tray) {
+          if (count > 0 && currentRoute.name !== "compare") {
+            tray.classList.remove("hidden");
+          } else {
+            tray.classList.add("hidden");
+          }
+        }
+      }
+
+      function updateNavIssueBadge() {
+        var el = document.getElementById("navIssueCount");
+        if (!el) return;
+        if (validationIssues.length > 0) {
+          el.textContent = String(validationIssues.length);
+          el.style.display = "inline-flex";
+        } else {
+          el.style.display = "none";
+        }
+      }
+
+      /* ========================
+       * 6. ECharts 延迟加载与渲染
+       * ======================== */
+      function disposeCharts() {
+        for (var i = 0; i < chartInstances.length; i++) {
+          try { chartInstances[i].dispose(); } catch (e) {}
+        }
+        chartInstances = [];
+      }
+
+      function loadEChartsAsync() {
+        if (window.echarts) {
+          chartsReady = true;
+          rerenderVisibleCharts();
+          return;
+        }
+        var urls = [
+          "https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js",
+          "https://unpkg.com/echarts@5/dist/echarts.min.js"
+        ];
+        function tryLoad(idx) {
+          if (idx >= urls.length) return;
+          var s = document.createElement("script");
+          s.src = urls[idx];
+          s.async = true;
+          s.onload = function () {
+            if (window.echarts) {
+              chartsReady = true;
+              rerenderVisibleCharts();
+            }
+          };
+          s.onerror = function () {
+            tryLoad(idx + 1);
+          };
+          document.head.appendChild(s);
+        }
+        tryLoad(0);
+      }
+
+      function getChartThemeColors() {
+        var cs = getComputedStyle(document.documentElement);
+        return {
+          text: cs.getPropertyValue("--text").trim() || "#1c2430",
+          muted: cs.getPropertyValue("--text-muted").trim() || "#7a8698",
+          border: cs.getPropertyValue("--border").trim() || "#d8dee6",
+          bgCard: cs.getPropertyValue("--bg-card").trim() || "#ffffff"
+        };
+      }
+
+      var pendingChartJobs = [];
+
+      function registerChartJob(elId, configBuilder) {
+        pendingChartJobs.push({ elId: elId, configBuilder: configBuilder });
+      }
+
+      function executeChartJobs() {
+        disposeCharts();
+        for (var i = 0; i < pendingChartJobs.length; i++) {
+          var job = pendingChartJobs[i];
+          var el = document.getElementById(job.elId);
+          if (!el) continue;
+          var spec = job.configBuilder();
+          if (!spec || !spec.hasData) {
+            el.innerHTML = '<span class="na">暂无公开数据</span>';
+            continue;
+          }
+          if (!window.echarts) {
+            el.innerHTML = '<span class="na">图表库未加载（可能离线），表格数据不受影响</span>';
+            continue;
+          }
+          el.innerHTML = "";
+          var instance = window.echarts.init(el);
+          instance.setOption(spec.option);
+          chartInstances.push(instance);
+        }
+      }
+
+      function rerenderVisibleCharts() {
+        executeChartJobs();
+      }
+
+      window.addEventListener("resize", function () {
+        for (var i = 0; i < chartInstances.length; i++) {
+          try { chartInstances[i].resize(); } catch (e) {}
+        }
+      });
+
+      /* ========================
+       * 7. 共享筛选面板与抽屉（院校库 / 专业库共用）
+       * ======================== */
+      function countActiveFilters(st) {
+        var n = 0;
+        if (st.province) n++;
+        if (st.level) n++;
+        if (st.type) n++;
+        if (st.layer) n++;
+        if (st.discipline) n++;
+        if (st.degree) n++;
+        return n;
+      }
+
+      function buildDisciplineOptionsHtml(selectedCode) {
+        var groups = ["理学（07）", "工学（08）"];
+        return '<option value="">全部一级学科（按代码排序）</option>' +
+          groups.map(function (g) {
+            var opts = DISCIPLINES.filter(function (d) { return d.group === g; }).map(function (d) {
+              return '<option value="' + esc(d.code) + '"' + (selectedCode === d.code ? ' selected' : '') + '>' + esc(d.code + ' ' + d.name) + '</option>';
+            }).join("");
+            return '<optgroup label="' + esc(g) + '">' + opts + '</optgroup>';
+          }).join("");
+      }
+
+      function openFilterDrawer() {
+        var panel = document.getElementById("filterPanel");
+        var overlay = document.getElementById("filterOverlay");
+        if (panel) panel.classList.add("open");
+        if (overlay) overlay.classList.add("open");
+      }
+
+      function closeFilterDrawer() {
+        var panel = document.getElementById("filterPanel");
+        var overlay = document.getElementById("filterOverlay");
+        if (panel) panel.classList.remove("open");
+        if (overlay) overlay.classList.remove("open");
+      }
+
+      function updateFilterBtnBadge(st) {
+        var btn = document.getElementById("btnOpenFilterDrawer");
+        if (!btn) return;
+        var n = countActiveFilters(st);
+        btn.textContent = n > 0 ? "筛选 (" + n + ")" : "筛选";
+      }
+
+      function renderFilterPanel(opts) {
+        var st = opts.state;
+        var provinces = Array.from(new Set(DB.schools.map(function (s) { return s.province; }).filter(Boolean)));
+        var types = Array.from(new Set(DB.schools.map(function (s) { return s.type; }).filter(Boolean)));
+        var activeCount = countActiveFilters(st);
+
+        return (
+          '<div class="search-sticky-bar">' +
+            '<input type="search" id="fSearch" placeholder="' + esc(opts.placeholder || "搜索校名 / 专业名 / 专业代码 / 学院...") + '" value="' + esc(st.q) + '" />' +
+            '<button type="button" class="btn mobile-filter-btn" id="btnOpenFilterDrawer">' + (activeCount > 0 ? '筛选 (' + activeCount + ')' : '筛选') + '</button>' +
+          '</div>' +
+          '<section class="panel" style="padding-top:12px;">' +
+            '<div id="filterPanel">' +
+              '<div class="filter-drawer-head">' +
+                '<strong>筛选条件</strong>' +
+                '<button type="button" class="btn btn-sm btn-ghost" id="btnDrawerCloseTop">✕</button>' +
+              '</div>' +
+              '<div class="filter-grid">' +
+                '<select id="fProvince" aria-label="按省份筛选">' +
+                  '<option value="">全部省份（' + provinces.length + '）</option>' +
+                  provinces.map(function (p) {
+                    return '<option value="' + esc(p) + '"' + (st.province === p ? ' selected' : '') + '>' + esc(p) + '</option>';
+                  }).join("") +
+                '</select>' +
+                '<select id="fLevel" aria-label="按院校层次筛选">' +
+                  '<option value="">全部层次</option>' +
+                  ['985', '211', '双一流', '普通'].map(function (lv) {
+                    return '<option value="' + lv + '"' + (st.level === lv ? ' selected' : '') + '>' + lv + '</option>';
+                  }).join("") +
+                '</select>' +
+                '<select id="fType" aria-label="按院校类型筛选">' +
+                  '<option value="">全部类型</option>' +
+                  types.map(function (t) {
+                    return '<option value="' + esc(t) + '"' + (st.type === t ? ' selected' : '') + '>' + esc(t) + '</option>';
+                  }).join("") +
+                '</select>' +
+                '<select id="fDiscipline" aria-label="按一级学科筛选">' +
+                  buildDisciplineOptionsHtml(st.discipline) +
+                '</select>' +
+                '<select id="fDegree" aria-label="按学位类型筛选">' +
+                  '<option value="">全部学位类型</option>' +
+                  '<option value="academic"' + (st.degree === "academic" ? ' selected' : '') + '>学术学位</option>' +
+                  '<option value="professional"' + (st.degree === "professional" ? ' selected' : '') + '>专业学位</option>' +
+                '</select>' +
+                '<select id="fLayer" aria-label="按数据完整度筛选">' +
+                  '<option value="">全部完整度</option>' +
+                  '<option value="3"' + (st.layer === "3" ? ' selected' : '') + '>③有历年数据</option>' +
+                  '<option value="2"' + (st.layer === "2" ? ' selected' : '') + '>②有专业目录</option>' +
+                  '<option value="1"' + (st.layer === "1" ? ' selected' : '') + '>①空壳</option>' +
+                '</select>' +
+              '</div>' +
+              '<div class="filter-drawer-foot">' +
+                '<button type="button" class="btn" id="btnDrawerReset">重置</button>' +
+                '<button type="button" class="btn btn-primary" id="btnDrawerDone">完成</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="filter-meta">' +
+              '<div class="small" id="' + esc(opts.countId) + '"></div>' +
+              '<div style="display:flex;gap:8px;align-items:center;">' +
+                '<button type="button" class="btn btn-sm desktop-reset-btn" id="btnResetFilters">重置筛选</button>' +
+                (opts.showViewToggle
+                  ? '<button type="button" class="btn btn-sm desktop-view-toggle' + (st.view === "card" ? " btn-primary" : "") + '" id="btnViewCard">卡片视图</button>' +
+                    '<button type="button" class="btn btn-sm desktop-view-toggle' + (st.view === "list" ? " btn-primary" : "") + '" id="btnViewList">列表视图</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+          '</section>'
+        );
+      }
+
+      function bindFilterPanel(opts) {
+        var st = opts.state;
+        var onChange = opts.onChange;
+        var onReset = opts.onReset;
+
+        var searchTimer = null;
+        var fSearch = document.getElementById("fSearch");
+        if (fSearch) {
+          fSearch.addEventListener("input", function (e) {
+            var val = e.target.value;
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(function () {
+              st.q = val;
+              onChange();
+            }, 150);
+          });
+        }
+
+        function bindSelect(id, key) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("change", function (e) {
+            st[key] = e.target.value;
+            updateFilterBtnBadge(st);
+            onChange();
+          });
+        }
+
+        bindSelect("fProvince", "province");
+        bindSelect("fLevel", "level");
+        bindSelect("fType", "type");
+        bindSelect("fDiscipline", "discipline");
+        bindSelect("fDegree", "degree");
+        bindSelect("fLayer", "layer");
+
+        var openBtn = document.getElementById("btnOpenFilterDrawer");
+        if (openBtn) openBtn.addEventListener("click", openFilterDrawer);
+        var closeTop = document.getElementById("btnDrawerCloseTop");
+        if (closeTop) closeTop.addEventListener("click", closeFilterDrawer);
+        var doneBtn = document.getElementById("btnDrawerDone");
+        if (doneBtn) doneBtn.addEventListener("click", closeFilterDrawer);
+
+        var resetBtn = document.getElementById("btnResetFilters");
+        if (resetBtn) resetBtn.addEventListener("click", onReset);
+        var drawerReset = document.getElementById("btnDrawerReset");
+        if (drawerReset) {
+          drawerReset.addEventListener("click", function () {
+            closeFilterDrawer();
+            onReset();
+          });
+        }
+
+        if (opts.showViewToggle) {
+          var vc = document.getElementById("btnViewCard");
+          var vl = document.getElementById("btnViewList");
+          if (vc && vl) {
+            vc.addEventListener("click", function () {
+              st.view = "card";
+              vc.classList.add("btn-primary");
+              vl.classList.remove("btn-primary");
+              onChange();
+            });
+            vl.addEventListener("click", function () {
+              st.view = "list";
+              vl.classList.add("btn-primary");
+              vc.classList.remove("btn-primary");
+              onChange();
+            });
+          }
+        }
+      }
+
+      /* ========================
+       * 8. 页面渲染：院校库 (#/schools)
+       * ======================== */
+      function renderSchoolsPage() {
+        var app = document.getElementById("app");
+        app.innerHTML =
+          renderFilterPanel({
+            state: filterState,
+            countId: "schoolResultCount",
+            showViewToggle: true,
+            placeholder: "搜索校名 / 专业名 / 专业代码 / 学院..."
+          }) +
+          '<div id="schoolResults"></div>';
+
+        bindFilterPanel({
+          state: filterState,
+          showViewToggle: true,
+          onChange: renderSchoolResults,
+          onReset: function () {
+            filterState.q = "";
+            filterState.province = "";
+            filterState.level = "";
+            filterState.type = "";
+            filterState.layer = "";
+            filterState.discipline = "";
+            filterState.degree = "";
+            renderSchoolsPage();
+          }
+        });
+
+        renderSchoolResults();
+      }
+
+      function matchMajorByFilters(major, qLower, discFilter, degreeFilter) {
+        var disc = inferDiscipline(major);
+        if (discFilter && disc.code !== discFilter) return false;
+        if (degreeFilter) {
+          var isPro = isProfessional(major);
+          if (degreeFilter === "professional" && !isPro) return false;
+          if (degreeFilter === "academic" && isPro) return false;
+        }
+        if (!qLower) return true;
+        var hay = [
+          major.code || "",
+          major.name || "",
+          major.college || "",
+          disc.code,
+          disc.name,
+          Array.isArray(major.direction) ? major.direction.join(" ") : "",
+          Array.isArray(major.subjects) ? major.subjects.join(" ") : ""
+        ].join(" ").toLowerCase();
+        return hay.indexOf(qLower) >= 0;
+      }
+
+      function renderSchoolResults() {
+        var qLower = filterState.q.trim().toLowerCase();
+        var hasMajorFilter = !!(filterState.discipline || filterState.degree);
+        var filtered = [];
+
+        for (var i = 0; i < schoolIndex.length; i++) {
+          var item = schoolIndex[i];
+          var s = item.school;
+          var tags = Array.isArray(s.tags) ? s.tags : [];
+
+          if (filterState.province && s.province !== filterState.province) continue;
+          if (filterState.type && s.type !== filterState.type) continue;
+          if (filterState.layer && String(item.layer) !== filterState.layer) continue;
+
+          if (filterState.level) {
+            if (filterState.level === "普通") {
+              if (tags.indexOf("985") >= 0 || tags.indexOf("211") >= 0) continue;
+            } else if (tags.indexOf(filterState.level) < 0) {
+              continue;
+            }
+          }
+
+          if (qLower && item.searchText.indexOf(qLower) < 0) continue;
+
+          var majors = Array.isArray(s.majors) ? s.majors : [];
+          var matchedMajors = [];
+          for (var j = 0; j < majors.length; j++) {
+            if (matchMajorByFilters(majors[j], qLower, filterState.discipline, filterState.degree)) {
+              matchedMajors.push({ major: majors[j], index: j });
+            }
+          }
+
+          // If filtering by discipline or degree, school must have at least 1 matching major
+          if (hasMajorFilter && matchedMajors.length === 0) continue;
+
+          // If searched by school name only, show majors matching discipline/degree
+          if (qLower && matchedMajors.length === 0 && majors.length > 0 && !hasMajorFilter) {
+            for (var k = 0; k < majors.length; k++) {
+              matchedMajors.push({ major: majors[k], index: k });
+            }
+          }
+
+          filtered.push({ school: s, layer: item.layer, matchedMajors: matchedMajors });
+        }
+
+        filtered.sort(function (a, b) { return b.layer - a.layer; });
+
+        var countEl = document.getElementById("schoolResultCount");
+        if (countEl) {
+          var l3 = 0, l2 = 0, l1 = 0;
+          for (var c = 0; c < filtered.length; c++) {
+            if (filtered[c].layer === 3) l3++;
+            else if (filtered[c].layer === 2) l2++;
+            else l1++;
+          }
+          countEl.innerHTML =
+            '共找到 <strong>' + filtered.length + '</strong> 所院校（全库 ' + DB.schools.length + ' 所）' +
+            ' <span class="muted">· ③历年数据 ' + l3 + ' · ②专业目录 ' + l2 + ' · ①空壳 ' + l1 + '</span>';
+        }
+
+        var container = document.getElementById("schoolResults");
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="panel empty-state">未找到符合条件的院校或专业，请调整筛选条件。</div>';
+          return;
+        }
+
+        var isMobile = typeof window !== "undefined" && window.innerWidth && window.innerWidth <= 768;
+        var effectiveView = isMobile ? "card" : filterState.view;
+
+        if (effectiveView === "list") {
+          container.innerHTML =
+            '<div class="panel" style="padding:0;overflow:hidden;">' +
+              '<div class="table-wrap">' +
+                '<table>' +
+                  '<thead>' +
+                    '<tr>' +
+                      '<th>院校名称</th>' +
+                      '<th>地区</th>' +
+                      '<th>层次标签</th>' +
+                      '<th>类型</th>' +
+                      '<th>完整度</th>' +
+                      '<th>已录专业</th>' +
+                      '<th>操作</th>' +
+                    '</tr>' +
+                  '</thead>' +
+                  '<tbody>' +
+                    filtered.map(function (row) {
+                      var s = row.school;
+                      var mCount = Array.isArray(s.majors) ? s.majors.length : 0;
+                      var mHtml = mCount === 0
+                        ? '<span class="na">暂无公开数据</span>'
+                        : row.matchedMajors.slice(0, 6).map(function (mm) {
+                            var key = makeMajorKey(s.id, mm.major, mm.index);
+                            var checked = compareKeys.indexOf(key) >= 0 ? " checked" : "";
+                            return (
+                              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">' +
+                                '<span>' +
+                                  (mm.major.code ? '<span class="code-mono">' + esc(mm.major.code) + '</span>' : '') +
+                                  esc(mm.major.name) +
+                                  (mm.major.college ? ' <span class="muted small">(' + esc(mm.major.college) + ')</span>' : '') +
+                                '</span>' +
+                                '<label class="compare-label"><input type="checkbox" data-compare-key="' + esc(key) + '"' + checked + ' />对比</label>' +
+                              '</div>'
+                            );
+                          }).join("") +
+                          (row.matchedMajors.length > 6 ? '<div class="small muted">共 ' + row.matchedMajors.length + ' 个匹配专业…</div>' : '');
+                      return (
+                        '<tr>' +
+                          '<td><a href="#/school/' + esc(s.id) + '"><strong>' + esc(s.name) + '</strong></a>' +
+                            (s.note ? '<div class="small muted">' + esc(s.note) + '</div>' : '') +
+                          '</td>' +
+                          '<td>' + esc(s.province) + ' · ' + esc(s.city) + '</td>' +
+                          '<td><div class="tags-wrap">' + renderSchoolTags(s.tags) + '</div></td>' +
+                          '<td>' + esc(s.type || "未注明") + '</td>' +
+                          '<td>' + renderLayerBadge(row.layer) + '</td>' +
+                          '<td>' + mHtml + '</td>' +
+                          '<td><div style="display:flex;gap:6px;align-items:center;">' + renderFavBtn("school", s.id) + '<a class="btn btn-sm" href="#/school/' + esc(s.id) + '">详情</a></div></td>' +
+                        '</tr>'
+                      );
+                    }).join("") +
+                  '</tbody>' +
+                '</table>' +
+              '</div>' +
+            '</div>';
+        } else {
+          container.innerHTML =
+            '<div class="school-grid">' +
+              filtered.map(function (row) {
+                var s = row.school;
+                var totalM = Array.isArray(s.majors) ? s.majors.length : 0;
+                var showMajors = (qLower || hasMajorFilter) ? row.matchedMajors : row.matchedMajors.slice(0, 3);
+                var majorsHtml = "";
+                if (showMajors.length > 0) {
+                  majorsHtml =
+                    '<div class="major-preview-list">' +
+                      showMajors.slice(0, 4).map(function (mm) {
+                        var m = mm.major;
+                        var key = makeMajorKey(s.id, m, mm.index);
+                        var checked = compareKeys.indexOf(key) >= 0 ? " checked" : "";
+                        return (
+                          '<div class="major-preview-item">' +
+                            '<div class="major-preview-info" title="' + esc((m.code ? m.code + " " : "") + m.name + (m.college ? " - " + m.college : "")) + '">' +
+                              (m.code ? '<span class="code-mono">' + esc(m.code) + '</span>' : '') +
+                              '<strong>' + esc(m.name) + '</strong>' +
+                              (m.college ? '<div class="muted">' + esc(m.college) + '</div>' : '') +
+                            '</div>' +
+                            '<label class="compare-label">' +
+                              '<input type="checkbox" data-compare-key="' + esc(key) + '"' + checked + ' />对比' +
+                            '</label>' +
+                          '</div>'
+                        );
+                      }).join("") +
+                      (row.matchedMajors.length > 4
+                        ? '<div class="small muted">共 ' + row.matchedMajors.length + ' 个匹配专业，点击进入详情</div>'
+                        : '') +
+                    '</div>';
+                }
+                var url = safeUrl(s.gradSchoolUrl);
+                return (
+                  '<article class="school-card" data-href="#/school/' + esc(s.id) + '">' +
+                    '<div class="school-card-row1">' +
+                      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">' +
+                        '<h3 class="school-name"><a href="#/school/' + esc(s.id) + '">' + esc(s.name) + '</a></h3>' +
+                        renderSchoolTags(s.tags) +
+                        '<span class="small muted">' + esc(s.province) + '</span>' +
+                      '</div>' +
+                      renderFavBtn("school", s.id) +
+                    '</div>' +
+                    '<div class="school-card-row2 school-sub">' +
+                      '<span>' + totalM + ' 个理工专业 · ' + esc(s.type || "未注明") + (s.note ? '（' + esc(s.note) + '）' : '') + '</span>' +
+                      renderLayerBadge(row.layer) +
+                    '</div>' +
+                    majorsHtml +
+                    '<div class="school-card-foot">' +
+                      '<span>' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">研招官网 ↗</a>' : '官网链接待补充') + '</span>' +
+                      '<a class="btn btn-sm" href="#/school/' + esc(s.id) + '">查看详情 →</a>' +
+                    '</div>' +
+                  '</article>'
+                );
+              }).join("") +
+            '</div>';
+        }
+      }
+
+      /* ========================
+       * 9. 页面渲染：专业库 (#/majors)
+       * ======================== */
+      function renderMajorsPage() {
+        var app = document.getElementById("app");
+        app.innerHTML =
+          renderFilterPanel({
+            state: majorsFilterState,
+            countId: "majorsResultCount",
+            showViewToggle: false,
+            placeholder: "搜索专业代码 / 专业名称 / 院校 / 学院 / 考试科目..."
+          }) +
+          '<div id="majorsResults"></div>';
+
+        bindFilterPanel({
+          state: majorsFilterState,
+          showViewToggle: false,
+          onChange: function () {
+            majorsFilterState.limit = 50;
+            renderMajorsResults();
+          },
+          onReset: function () {
+            majorsFilterState.q = "";
+            majorsFilterState.province = "";
+            majorsFilterState.level = "";
+            majorsFilterState.type = "";
+            majorsFilterState.layer = "";
+            majorsFilterState.discipline = "";
+            majorsFilterState.degree = "";
+            majorsFilterState.limit = 50;
+            renderMajorsPage();
+          }
+        });
+
+        renderMajorsResults();
+      }
+
+      function renderMajorsResults() {
+        var qLower = majorsFilterState.q.trim().toLowerCase();
+        var filtered = [];
+
+        for (var i = 0; i < allMajorsIndex.length; i++) {
+          var item = allMajorsIndex[i];
+          var s = item.school;
+          var tags = Array.isArray(s.tags) ? s.tags : [];
+
+          if (majorsFilterState.province && s.province !== majorsFilterState.province) continue;
+          if (majorsFilterState.type && s.type !== majorsFilterState.type) continue;
+          if (majorsFilterState.layer && String(item.layer) !== majorsFilterState.layer) continue;
+          if (majorsFilterState.discipline && item.disc.code !== majorsFilterState.discipline) continue;
+          if (majorsFilterState.degree && item.degree !== majorsFilterState.degree) continue;
+
+          if (majorsFilterState.level) {
+            if (majorsFilterState.level === "普通") {
+              if (tags.indexOf("985") >= 0 || tags.indexOf("211") >= 0) continue;
+            } else if (tags.indexOf(majorsFilterState.level) < 0) {
+              continue;
+            }
+          }
+
+          if (qLower && item.searchText.indexOf(qLower) < 0) continue;
+          filtered.push(item);
+        }
+
+        var countEl = document.getElementById("majorsResultCount");
+        if (countEl) {
+          countEl.innerHTML = '共找到 <strong>' + filtered.length + '</strong> 条理工专业（全库已录 ' + allMajorsIndex.length + ' 条）';
+        }
+
+        var container = document.getElementById("majorsResults");
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="panel empty-state">未找到符合条件的专业，请调整筛选条件。</div>';
+          return;
+        }
+
+        var slice = filtered.slice(0, majorsFilterState.limit);
+        var hasMore = filtered.length > slice.length;
+
+        container.innerHTML =
+          '<div class="school-grid">' +
+            slice.map(function (it) {
+              var s = it.school;
+              var m = it.major;
+              var checked = compareKeys.indexOf(it.key) >= 0 ? " checked" : "";
+              var targetHref = "#/school/" + esc(s.id) + "?m=" + it.index;
+              var subs = Array.isArray(m.subjects) ? m.subjects : [];
+              return (
+                '<article class="school-card" data-href="' + targetHref + '">' +
+                  '<div class="school-card-row1">' +
+                    '<div style="min-width:0;">' +
+                      '<div class="small muted" style="margin-bottom:2px;">' +
+                        '<strong>' + esc(s.name) + '</strong> · ' + esc(s.province) +
+                        (m.college ? ' · ' + esc(m.college) : '') +
+                      '</div>' +
+                      '<h3 class="school-name">' +
+                        (m.code ? '<span class="code-mono">' + esc(m.code) + '</span>' : '') +
+                        '<a href="' + targetHref + '">' + esc(m.name) + '</a>' +
+                      '</h3>' +
+                    '</div>' +
+                    renderFavBtn("major", it.key) +
+                  '</div>' +
+                  '<div class="tags-wrap">' +
+                    '<span class="badge tag-plain">' + esc(formatDiscipline(it.disc)) + '</span>' +
+                    renderDegreeBadge(m) +
+                    renderLayerBadge(it.layer) +
+                  '</div>' +
+                  (subs.length > 0
+                    ? '<div class="small muted">' + subs.map(function (sb) { return '<span class="subject-chip">' + esc(sb) + '</span>'; }).join("") + '</div>'
+                    : '') +
+                  '<div class="school-card-foot">' +
+                    '<label class="compare-label"><input type="checkbox" data-compare-key="' + esc(it.key) + '"' + checked + ' />加入对比</label>' +
+                    '<a class="btn btn-sm" href="' + targetHref + '">详情 →</a>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join("") +
+          '</div>' +
+          (hasMore
+            ? '<div style="text-align:center;margin-top:16px;"><button type="button" class="btn btn-primary" id="btnLoadMoreMajors">加载更多（已显示 ' + slice.length + ' / ' + filtered.length + '）</button></div>'
+            : '');
+
+        var loadBtn = document.getElementById("btnLoadMoreMajors");
+        if (loadBtn) {
+          loadBtn.addEventListener("click", function () {
+            majorsFilterState.limit += 50;
+            renderMajorsResults();
+          });
+        }
+      }
+
+      /* ========================
+       * 10. 页面渲染：院校详情 (#/school/:id)
+       * ======================== */
+      function renderSchoolDetailPage(schoolId, anchorIdx) {
+        pendingChartJobs = [];
+        var app = document.getElementById("app");
+        var school = schoolMap.get(schoolId);
+        if (!school) {
+          app.innerHTML =
+            '<div class="panel empty-state">' +
+              '<p>未找到该院校信息（id: ' + esc(schoolId) + '）。</p>' +
+              '<a class="btn btn-primary" href="#/schools">返回院校库</a>' +
+            '</div>';
+          return;
+        }
+
+        var layer = computeSchoolLayer(school);
+        var gradUrl = safeUrl(school.gradSchoolUrl);
+        var majors = Array.isArray(school.majors) ? school.majors : [];
+
+        var headerHtml =
+          '<div style="margin-bottom:12px;">' +
+            '<a class="btn btn-sm" href="#/schools">← 返回院校库</a>' +
+          '</div>' +
+          '<section class="panel">' +
+            '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">' +
+                  '<h1 style="margin:0;font-size:22px;">' + esc(school.name) + '</h1>' +
+                  renderFavBtn("school", school.id) +
+                '</div>' +
+                '<div class="tags-wrap" style="margin-bottom:8px;">' +
+                  renderSchoolTags(school.tags) +
+                  '<span class="badge tag-plain">' + esc(school.type || "未注明") + '</span>' +
+                  renderLayerBadge(layer) +
+                  '<span class="badge tag-plain">已录理工专业：' + majors.length + ' 条</span>' +
+                '</div>' +
+                '<div class="small muted">' +
+                  '地区：' + esc(school.province) + ' · ' + esc(school.city) +
+                  (school.note ? ' ｜ 备注：' + esc(school.note) : '') +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                (gradUrl
+                  ? '<a class="btn btn-primary btn-sm" href="' + esc(gradUrl) + '" target="_blank" rel="noopener">研究生院/研招网官网 ↗</a>'
+                  : '<span class="na">研究生院官网：暂无（待补充）</span>') +
+              '</div>' +
+            '</div>' +
+          '</section>';
+
+        var majorsHtml = "";
+        if (majors.length === 0) {
+          majorsHtml =
+            '<section class="panel empty-state">' +
+              '<p style="margin:0 0 6px;">暂无公开数据</p>' +
+              '<p class="small muted" style="margin:0;">当前院校为 ①空壳 条目（仅含院校基本信息）。可在 <code>data.js</code> 中该院校的 <code>majors</code> 数组补充已核实的招生目录与历年数据。</p>' +
+            '</section>';
+        } else {
+          majorsHtml = majors.map(function (m, idx) {
+            var key = makeMajorKey(school.id, m, idx);
+            var checked = compareKeys.indexOf(key) >= 0 ? " checked" : "";
+            var disc = inferDiscipline(m);
+            var chartId = "major-chart-" + idx;
+
+            var subjectsHtml = (Array.isArray(m.subjects) && m.subjects.length > 0)
+              ? m.subjects.map(function (sub) { return '<span class="subject-chip">' + esc(sub) + '</span>'; }).join("")
+              : '<span class="na">暂无公开数据</span>';
+
+            var dirHtml = (Array.isArray(m.direction) && m.direction.length > 0)
+              ? m.direction.map(function (d) { return '<span class="badge tag-plain">' + esc(d) + '</span>'; }).join(" ")
+              : '<span class="na">暂无公开数据</span>';
+
+            var enrollHtml = '<span class="na">暂无公开数据</span>';
+            if (m.enrollPlan !== null && m.enrollPlan !== undefined) {
+              if (typeof m.enrollPlan === "object") {
+                var tmText = "";
+                if (m.enrollPlan.includesTuimian === true) tmText = "（含推免）";
+                else if (m.enrollPlan.includesTuimian === false) tmText = "（不含推免）";
+                enrollHtml =
+                  num(m.enrollPlan.value, m.enrollPlan, " 人") +
+                  (tmText ? ' <span class="small muted">' + esc(tmText) + '</span>' : '') +
+                  (m.enrollPlan.note ? ' <span class="small muted">' + esc(m.enrollPlan.note) + '</span>' : '');
+              } else {
+                enrollHtml = num(m.enrollPlan, null, " 人");
+              }
+            }
+
+            var catSrcHtml = '<span class="na">暂无公开数据</span>';
+            if (m.catalogSource && m.catalogSource.source) {
+              catSrcHtml =
+                renderSourceCell(m.catalogSource) +
+                (m.catalogSource.updatedAt ? ' <span class="small muted">（核对日期：' + esc(m.catalogSource.updatedAt) + '）</span>' : '') +
+                (m.catalogSource.note ? '<div class="small muted">' + esc(m.catalogSource.note) + '</div>' : '');
+            }
+
+            var hist = Array.isArray(m.history) ? m.history.slice() : [];
+            hist.sort(function (a, b) { return (b.year || 0) - (a.year || 0); });
+
+            var histRowsHtml = "";
+            if (hist.length === 0) {
+              histRowsHtml = '<tr><td colspan="8" class="empty-cell" style="text-align:center;"><span class="na">暂无公开数据</span></td></tr>';
+            } else {
+              histRowsHtml = hist.map(function (h) {
+                var st = SCORE_TYPE_META[h.scoreLineType] || { label: "未标注线型", cls: "tag-plain" };
+                return (
+                  '<tr>' +
+                    '<td data-label="年份"><strong>' + (h.year ? esc(h.year) : '<span class="na">未知</span>') + '</strong></td>' +
+                    '<td data-label="分数线">' +
+                      '<div><span class="badge ' + st.cls + '" style="margin-right:6px;">' + esc(st.label) + '</span>' +
+                      num(h.scoreLine, h, " 分") + '</div>' +
+                      (h.scoreLineNote ? '<div class="small muted">' + esc(h.scoreLineNote) + '</div>' : '') +
+                    '</td>' +
+                    '<td data-label="报考人数">' + num(h.applicants, h, "") + '</td>' +
+                    '<td data-label="录取人数">' + num(h.admitted, h, "") + '</td>' +
+                    '<td data-label="报录比">' + renderRatio(h) + '</td>' +
+                    '<td data-label="统计口径">' + (h.statScope ? esc(h.statScope) : '<span class="na">暂无公开数据</span>') + '</td>' +
+                    '<td data-label="来源">' + renderSourceCell(h) + '</td>' +
+                    '<td data-label="更新日期">' + (h.updatedAt ? esc(h.updatedAt) : '<span class="na">未注明</span>') + '</td>' +
+                  '</tr>'
+                );
+              }).join("");
+            }
+
+            registerChartJob(chartId, function () {
+              return buildMajorHistoryChartSpec(hist);
+            });
+
+            return (
+              '<article class="major-card" id="m-' + idx + '">' +
+                '<div class="major-head">' +
+                  '<div>' +
+                    '<h2 class="major-title">' +
+                      (m.code ? '<span class="code-mono">' + esc(m.code) + '</span>' : '<span class="code-mono muted">代码待核对</span>') +
+                      esc(m.name) +
+                    '</h2>' +
+                    '<div class="small muted" style="margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+                      '<span>学院：' + (m.college ? esc(m.college) : '<span class="na">待核对</span>') + '</span>' +
+                      '<span>｜ 所属一级学科：<span class="badge tag-plain">' + esc(formatDiscipline(disc)) + '</span></span>' +
+                      renderDegreeBadge(m) +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:8px;align-items:center;">' +
+                    renderFavBtn("major", key) +
+                    '<label class="btn btn-sm compare-label">' +
+                      '<input type="checkbox" data-compare-key="' + esc(key) + '"' + checked + ' /> 加入对比' +
+                    '</label>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="kv-grid">' +
+                  '<div>' +
+                    '<div class="kv-label">初试考试科目</div>' +
+                    '<div>' + subjectsHtml + '</div>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div class="kv-label">专业课构成 / 选考说明</div>' +
+                    '<div>' + (m.subjectDetail ? esc(m.subjectDetail) : '<span class="na">暂无公开数据</span>') + '</div>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div class="kv-label">研究方向</div>' +
+                    '<div>' + dirHtml + '</div>' +
+                  '</div>' +
+                  '<div>' +
+                    '<div class="kv-label">招生人数（含推免注明）</div>' +
+                    '<div>' + enrollHtml + '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="small" style="margin-bottom:14px;padding:8px 10px;background:var(--bg-subtle);border-radius:var(--radius-sm);">' +
+                  '<strong>招生目录来源：</strong>' + catSrcHtml +
+                '</div>' +
+                '<h3 style="font-size:14px;margin:0 0 8px;">历年复试线 / 报考 / 录取数据</h3>' +
+                '<div class="table-wrap">' +
+                  '<table class="history-table">' +
+                    '<thead>' +
+                      '<tr>' +
+                        '<th>年份</th>' +
+                        '<th>分数线（按类型区分）</th>' +
+                        '<th>报考人数</th>' +
+                        '<th>录取人数</th>' +
+                        '<th>报录比</th>' +
+                        '<th>统计口径</th>' +
+                        '<th>来源</th>' +
+                        '<th>更新日期</th>' +
+                      '</tr>' +
+                    '</thead>' +
+                    '<tbody>' + histRowsHtml + '</tbody>' +
+                  '</table>' +
+                '</div>' +
+                '<div class="chart-box" id="' + chartId + '"></div>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        app.innerHTML = headerHtml + majorsHtml;
+        executeChartJobs();
+
+        if (anchorIdx !== undefined && anchorIdx !== null && anchorIdx !== "") {
+          var targetEl = document.getElementById("m-" + anchorIdx);
+          if (targetEl && targetEl.scrollIntoView) {
+            setTimeout(function () { targetEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+          }
+        }
+      }
+
+      function buildMajorHistoryChartSpec(hist) {
+        var validRows = hist.filter(function (h) {
+          return Number.isInteger(h.year) && isFiniteNum(h.scoreLine) && hasValidSource(h);
+        });
+        if (validRows.length === 0) return { hasData: false };
+
+        var years = Array.from(new Set(validRows.map(function (r) { return r.year; }))).sort(function (a, b) { return a - b; });
+        var types = ["college", "school", "national"];
+        var series = [];
+
+        for (var i = 0; i < types.length; i++) {
+          var t = types[i];
+          var data = years.map(function (y) {
+            var found = validRows.find(function (r) { return r.year === y && (r.scoreLineType || "college") === t; });
+            return found ? found.scoreLine : null;
+          });
+          if (data.some(function (v) { return v !== null; })) {
+            series.push({
+              name: SCORE_TYPE_META[t].label,
+              type: "line",
+              connectNulls: true,
+              symbolSize: 8,
+              data: data
+            });
+          }
+        }
+        if (series.length === 0) return { hasData: false };
+
+        var colors = getChartThemeColors();
+        return {
+          hasData: true,
+          option: {
+            backgroundColor: "transparent",
+            tooltip: { trigger: "axis" },
+            legend: { top: 8, textStyle: { color: colors.text } },
+            grid: { left: 48, right: 24, top: 44, bottom: 32 },
+            xAxis: {
+              type: "category",
+              data: years.map(String),
+              axisLabel: { color: colors.muted },
+              axisLine: { lineStyle: { color: colors.border } }
+            },
+            yAxis: {
+              type: "value",
+              scale: true,
+              axisLabel: { color: colors.muted },
+              splitLine: { lineStyle: { color: colors.border, type: "dashed" } }
+            },
+            series: series
+          }
+        };
+      }
+
+      /* ========================
+       * 11. 页面渲染：专业横向对比 (#/compare)
+       * ======================== */
+      function renderComparePage() {
+        pendingChartJobs = [];
+        var app = document.getElementById("app");
+        var items = compareKeys.map(resolveMajorByKey).filter(Boolean);
+
+        var pickerHtml =
+          '<section class="panel">' +
+            '<div class="panel-title">' +
+              '<span>专业横向对比（已选 ' + items.length + ' / 4）</span>' +
+              '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;flex:1;justify-content:flex-end;">' +
+                '<div class="quick-add-box">' +
+                  '<input type="search" id="quickAddSearch" placeholder="搜索院校 / 专业代码 / 名称快速添加..." autocomplete="off" />' +
+                  '<div class="quick-add-dropdown" id="quickAddResults"></div>' +
+                '</div>' +
+                (items.length > 0 ? '<button type="button" class="btn btn-sm btn-danger" id="btnClearCompare">清空对比</button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="small muted">可勾选 2–4 个不同院校的同一或相近专业，并排对比考试科目、专业课构成、历年分数线与报录比。</div>' +
+          '</section>';
+
+        if (items.length < 2) {
+          app.innerHTML =
+            pickerHtml +
+            '<section class="panel empty-state">' +
+              '<p style="margin:0 0 8px;">请至少选择 <strong>2 个专业</strong> 开始横向对比（当前已选 ' + items.length + ' 个）。</p>' +
+              '<p class="small muted" style="margin:0 0 14px;">您可以使用上方搜索框快速添加，或前往院校库 / 专业库勾选专业。</p>' +
+              '<a class="btn btn-primary" href="#/majors">前往专业库选择专业</a>' +
+            '</section>';
+          bindCompareControls();
+          return;
+        }
+
+        var schoolIds = items.map(function (it) { return it.school.id; });
+        var hasDuplicateSchool = new Set(schoolIds).size < schoolIds.length;
+        var dupBanner = hasDuplicateSchool
+          ? '<div class="banner warn">提示：当前对比列表中包含同一院校的多个专业，已保留显示；如需跨校对比可移除并更换其他院校专业。</div>'
+          : '';
+
+        var yearSet = new Set();
+        items.forEach(function (it) {
+          var hist = Array.isArray(it.major.history) ? it.major.history : [];
+          hist.forEach(function (h) {
+            if (Number.isInteger(h.year)) yearSet.add(h.year);
+          });
+        });
+        var years = Array.from(yearSet).sort(function (a, b) { return b - a; });
+
+        var colsHead = items.map(function (it) {
+          return (
+            '<th>' +
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">' +
+                '<div>' +
+                  '<a href="#/school/' + esc(it.school.id) + '"><strong>' + esc(it.school.name) + '</strong></a>' +
+                  '<div class="small muted">' + (it.major.code ? esc(it.major.code) + ' ' : '') + esc(it.major.name) + '</div>' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm btn-ghost" data-remove-compare="' + esc(it.key) + '" title="移除">✕</button>' +
+              '</div>' +
+            '</th>'
+          );
+        }).join("");
+
+        function buildRow(label, fn) {
+          return '<tr><th>' + esc(label) + '</th>' + items.map(function (it) { return '<td>' + fn(it) + '</td>'; }).join("") + '</tr>';
+        }
+
+        var yearRowsHtml = "";
+        if (years.length === 0) {
+          yearRowsHtml = buildRow("历年分数线 / 报录比", function () { return '<span class="na">暂无公开数据</span>'; });
+        } else {
+          yearRowsHtml = years.map(function (y) {
+            return buildRow(y + "年数据", function (it) {
+              var hist = Array.isArray(it.major.history) ? it.major.history : [];
+              var rowsForYear = hist.filter(function (h) { return h.year === y; });
+              if (rowsForYear.length === 0) return '<span class="na">暂无公开数据</span>';
+              return rowsForYear.map(function (h) {
+                var st = SCORE_TYPE_META[h.scoreLineType] || { label: "未标注", cls: "tag-plain" };
+                return (
+                  '<div style="margin-bottom:6px;">' +
+                    '<div><span class="badge ' + st.cls + '">' + esc(st.label) + '</span> ' + num(h.scoreLine, h, " 分") + '</div>' +
+                    '<div class="small">报录比：' + renderRatio(h) + '</div>' +
+                    (h.statScope ? '<div class="small muted">口径：' + esc(h.statScope) + '</div>' : '') +
+                  '</div>'
+                );
+              }).join("");
+            });
+          }).join("");
+        }
+
+        registerChartJob("compare-trend-chart", function () {
+          return buildCompareChartSpec(items);
+        });
+
+        app.innerHTML =
+          pickerHtml +
+          dupBanner +
+          '<section class="panel">' +
+            '<div class="table-wrap">' +
+              '<table class="compare-table">' +
+                '<thead><tr><th>对比项</th>' + colsHead + '</tr></thead>' +
+                '<tbody>' +
+                  buildRow("院校层次 / 地区", function (it) {
+                    return '<div class="tags-wrap" style="margin-bottom:4px;">' + renderSchoolTags(it.school.tags) + '</div>' +
+                      '<div class="small muted">' + esc(it.school.province) + ' · ' + esc(it.school.city) + '</div>';
+                  }) +
+                  buildRow("招生学院", function (it) {
+                    return it.major.college ? esc(it.major.college) : '<span class="na">待核对</span>';
+                  }) +
+                  buildRow("专业代码与名称", function (it) {
+                    return (it.major.code ? '<span class="code-mono">' + esc(it.major.code) + '</span>' : '<span class="code-mono muted">待核对</span>') + esc(it.major.name);
+                  }) +
+                  buildRow("所属一级学科", function (it) {
+                    return '<span class="badge tag-plain">' + esc(formatDiscipline(inferDiscipline(it.major))) + '</span> ' + renderDegreeBadge(it.major);
+                  }) +
+                  buildRow("初试考试科目", function (it) {
+                    var subs = Array.isArray(it.major.subjects) ? it.major.subjects : [];
+                    if (subs.length === 0) return '<span class="na">暂无公开数据</span>';
+                    return subs.map(function (s) { return '<span class="subject-chip">' + esc(s) + '</span>'; }).join("");
+                  }) +
+                  buildRow("专业课构成", function (it) {
+                    return it.major.subjectDetail ? esc(it.major.subjectDetail) : '<span class="na">暂无公开数据</span>';
+                  }) +
+                  buildRow("招生人数", function (it) {
+                    var ep = it.major.enrollPlan;
+                    if (!ep) return '<span class="na">暂无公开数据</span>';
+                    return typeof ep === "object" ? num(ep.value, ep, " 人") : num(ep, null, " 人");
+                  }) +
+                  buildRow("招生目录来源", function (it) {
+                    return it.major.catalogSource ? renderSourceCell(it.major.catalogSource) : '<span class="na">暂无公开数据</span>';
+                  }) +
+                  yearRowsHtml +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+          '</section>' +
+          '<section class="panel">' +
+            '<div class="panel-title"><span>学院（专业）复试线横向趋势对比</span><span class="small muted">仅绘制 scoreLineType = "college" 且带来源的数据，避免不同线型混画</span></div>' +
+            '<div class="chart-box tall" id="compare-trend-chart"></div>' +
+          '</section>';
+
+        bindCompareControls();
+        executeChartJobs();
+      }
+
+      function bindCompareControls() {
+        var input = document.getElementById("quickAddSearch");
+        var dd = document.getElementById("quickAddResults");
+        if (input && dd) {
+          function renderDropdown(q) {
+            var qLower = (q || "").trim().toLowerCase();
+            var matches = [];
+            for (var i = 0; i < allMajorsIndex.length; i++) {
+              var it = allMajorsIndex[i];
+              if (!qLower || it.searchText.indexOf(qLower) >= 0) {
+                matches.push(it);
+                if (matches.length >= 20) break;
+              }
+            }
+            if (matches.length === 0) {
+              dd.innerHTML = '<div style="padding:10px 12px;" class="small muted">未找到匹配专业</div>';
+            } else {
+              dd.innerHTML = matches.map(function (it) {
+                var added = compareKeys.indexOf(it.key) >= 0;
+                return (
+                  '<button type="button" class="quick-add-item" data-quick-add="' + esc(it.key) + '"' + (added ? ' disabled' : '') + '>' +
+                    '<span><strong>' + esc(it.school.name) + '</strong> · ' +
+                      (it.major.code ? '<span class="code-mono">' + esc(it.major.code) + '</span>' : '') +
+                      esc(it.major.name) +
+                    '</span>' +
+                    '<span class="small muted">' + (added ? '已添加' : '+ 添加') + '</span>' +
+                  '</button>'
+                );
+              }).join("");
+            }
+            dd.classList.add("open");
+          }
+
+          input.addEventListener("focus", function () { renderDropdown(input.value); });
+          input.addEventListener("input", function () { renderDropdown(input.value); });
+          dd.addEventListener("click", function (e) {
+            var btn = e.target.closest && e.target.closest("button[data-quick-add]");
+            if (!btn || btn.disabled) return;
+            var k = btn.getAttribute("data-quick-add");
+            if (toggleCompareKey(k, null)) {
+              renderComparePage();
+            }
+          });
+          document.addEventListener("click", function closeQuickAdd(e) {
+            if (!document.getElementById("quickAddResults")) {
+              document.removeEventListener("click", closeQuickAdd);
+              return;
+            }
+            if (!e.target.closest || !e.target.closest(".quick-add-box")) {
+              dd.classList.remove("open");
+            }
+          });
+        }
+        var clearBtn = document.getElementById("btnClearCompare");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            compareKeys = [];
+            saveCompareKeys();
+            renderComparePage();
+          });
+        }
+      }
+
+      function buildCompareChartSpec(items) {
+        var yearSet = new Set();
+        var seriesData = [];
+
+        items.forEach(function (it) {
+          var hist = Array.isArray(it.major.history) ? it.major.history : [];
+          var collegeRows = hist.filter(function (h) {
+            return (
+              Number.isInteger(h.year) &&
+              h.scoreLineType === "college" &&
+              isFiniteNum(h.scoreLine) &&
+              hasValidSource(h)
+            );
+          });
+          collegeRows.forEach(function (r) { yearSet.add(r.year); });
+          seriesData.push({
+            label: it.school.name + " " + (it.major.code ? it.major.code + " " : "") + it.major.name,
+            rows: collegeRows
+          });
+        });
+
+        var years = Array.from(yearSet).sort(function (a, b) { return a - b; });
+        if (years.length === 0) return { hasData: false };
+
+        var series = seriesData.map(function (sd) {
+          return {
+            name: sd.label,
+            type: "line",
+            connectNulls: true,
+            symbolSize: 8,
+            data: years.map(function (y) {
+              var f = sd.rows.find(function (r) { return r.year === y; });
+              return f ? f.scoreLine : null;
+            })
+          };
+        });
+
+        var colors = getChartThemeColors();
+        return {
+          hasData: true,
+          option: {
+            backgroundColor: "transparent",
+            tooltip: { trigger: "axis" },
+            legend: { top: 8, type: "scroll", textStyle: { color: colors.text } },
+            grid: { left: 48, right: 24, top: 48, bottom: 32 },
+            xAxis: {
+              type: "category",
+              data: years.map(String),
+              axisLabel: { color: colors.muted },
+              axisLine: { lineStyle: { color: colors.border } }
+            },
+            yAxis: {
+              type: "value",
+              scale: true,
+              axisLabel: { color: colors.muted },
+              splitLine: { lineStyle: { color: colors.border, type: "dashed" } }
+            },
+            series: series
+          }
+        };
+      }
+
+      /* ========================
+       * 12. 页面渲染：调剂专区 (#/adjust)
+       * ======================== */
+      function resolveAdjProvince(adj) {
+        if (adj.province && String(adj.province).trim()) return String(adj.province).trim();
+        if (adj.schoolId && schoolMap.has(adj.schoolId)) {
+          return schoolMap.get(adj.schoolId).province || "";
+        }
+        return "";
+      }
+
+      function renderAdjustPage() {
+        var app = document.getElementById("app");
+        var currentYear = getCurrentAdjustYear();
+        var adjs = Array.isArray(DB.adjustments) ? DB.adjustments : [];
+
+        var yearSet = new Set([currentYear]);
+        var provSet = new Set();
+        adjs.forEach(function (a) {
+          if (Number.isInteger(a.year)) yearSet.add(a.year);
+          var p = resolveAdjProvince(a);
+          if (p) provSet.add(p);
+        });
+        var years = Array.from(yearSet).sort(function (a, b) { return b - a; });
+        var provinces = Array.from(provSet);
+
+        app.innerHTML =
+          '<div class="banner">' +
+            '当前调剂年度：<strong>' + currentYear + ' 年</strong>' +
+            '（当年度调剂置顶展示，非 ' + currentYear + ' 年度的历史调剂将自动归入“往年调剂”并灰色显示；所有名额数字均须带原文来源链接与可信度标记）。' +
+          '</div>' +
+          '<section class="panel">' +
+            '<div class="filter-grid">' +
+              '<select id="adjYear" aria-label="按年份筛选">' +
+                '<option value="">全部年份</option>' +
+                years.map(function (y) {
+                  return '<option value="' + y + '"' + (adjFilterState.year === String(y) ? ' selected' : '') + '>' + y + '年' + (y === currentYear ? '（当年度）' : '（往年）') + '</option>';
+                }).join("") +
+              '</select>' +
+              '<select id="adjProv" aria-label="按省份筛选">' +
+                '<option value="">全部省份</option>' +
+                provinces.map(function (p) {
+                  return '<option value="' + esc(p) + '"' + (adjFilterState.province === p ? ' selected' : '') + '>' + esc(p) + '</option>';
+                }).join("") +
+              '</select>' +
+              '<input type="search" id="adjCode" placeholder="按专业代码筛选..." value="' + esc(adjFilterState.majorCode) + '" />' +
+              '<input type="search" id="adjName" placeholder="按专业名称筛选..." value="' + esc(adjFilterState.majorName) + '" />' +
+              '<button type="button" class="btn btn-sm" id="btnAdjReset">重置</button>' +
+            '</div>' +
+          '</section>' +
+          '<div id="adjResults"></div>';
+
+        document.getElementById("adjYear").addEventListener("change", function (e) {
+          adjFilterState.year = e.target.value;
+          renderAdjustResults(currentYear);
+        });
+        document.getElementById("adjProv").addEventListener("change", function (e) {
+          adjFilterState.province = e.target.value;
+          renderAdjustResults(currentYear);
+        });
+        document.getElementById("adjCode").addEventListener("input", function (e) {
+          adjFilterState.majorCode = e.target.value;
+          renderAdjustResults(currentYear);
+        });
+        document.getElementById("adjName").addEventListener("input", function (e) {
+          adjFilterState.majorName = e.target.value;
+          renderAdjustResults(currentYear);
+        });
+        document.getElementById("btnAdjReset").addEventListener("click", function () {
+          adjFilterState = { year: "", province: "", majorCode: "", majorName: "" };
+          renderAdjustPage();
+        });
+
+        renderAdjustResults(currentYear);
+      }
+
+      function renderAdjustResults(currentYear) {
+        var adjs = Array.isArray(DB.adjustments) ? DB.adjustments : [];
+        var container = document.getElementById("adjResults");
+
+        if (adjs.length === 0) {
+          container.innerHTML =
+            '<section class="panel empty-state">' +
+              '<p style="font-size:15px;margin:0 0 8px;">暂无调剂信息（等待录入）</p>' +
+              '<p class="small muted" style="margin:0;">如需录入真实调剂信息，请打开 <code>data.js</code>，按文件顶部模板向 <code>DB.adjustments</code> 数组追加记录（务必填写 <code>year</code>、<code>publishedAt</code>、<code>source</code>、<code>sourceUrl</code> 与 <code>credibility</code>），刷新页面即可生效。</p>' +
+            '</section>';
+          return;
+        }
+
+        var codeQ = adjFilterState.majorCode.trim().toLowerCase();
+        var nameQ = adjFilterState.majorName.trim().toLowerCase();
+
+        var matched = adjs.filter(function (a) {
+          if (adjFilterState.year && String(a.year) !== adjFilterState.year) return false;
+          if (adjFilterState.province && resolveAdjProvince(a) !== adjFilterState.province) return false;
+          if (codeQ && String(a.majorCode || "").toLowerCase().indexOf(codeQ) < 0) return false;
+          if (nameQ && String(a.majorName || "").toLowerCase().indexOf(nameQ) < 0) return false;
+          return true;
+        });
+
+        if (matched.length === 0) {
+          container.innerHTML = '<section class="panel empty-state">未找到符合筛选条件的调剂记录。</section>';
+          return;
+        }
+
+        var currentList = matched
+          .filter(function (a) { return a.year === currentYear; })
+          .sort(function (a, b) { return String(b.publishedAt || "").localeCompare(String(a.publishedAt || "")); });
+
+        var archiveList = matched
+          .filter(function (a) { return a.year !== currentYear; })
+          .sort(function (a, b) {
+            if ((b.year || 0) !== (a.year || 0)) return (b.year || 0) - (a.year || 0);
+            return String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""));
+          });
+
+        function renderAdjCard(a, isArchive) {
+          var prov = resolveAdjProvince(a);
+          var schoolLink = a.schoolId && schoolMap.has(a.schoolId)
+            ? '<a href="#/school/' + esc(a.schoolId) + '"><strong>' + esc(a.schoolName || schoolMap.get(a.schoolId).name) + '</strong></a>'
+            : '<strong>' + esc(a.schoolName || "未注明院校") + '</strong>';
+          return (
+            '<article class="adj-card' + (isArchive ? ' archive' : '') + '">' +
+              '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">' +
+                '<div>' +
+                  schoolLink +
+                  (prov ? ' <span class="badge tag-plain">' + esc(prov) + '</span>' : '') +
+                  (a.college ? ' <span class="small muted">· ' + esc(a.college) + '</span>' : '') +
+                  '<div style="margin-top:4px;">' +
+                    (a.majorCode ? '<span class="code-mono">' + esc(a.majorCode) + '</span>' : '') +
+                    '<strong>' + esc(a.majorName || "未注明专业") + '</strong>' +
+                  '</div>' +
+                '</div>' +
+                '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+                  '<span class="badge ' + (isArchive ? 'layer-1' : 'layer-3') + '">' + esc(a.year || "未知") + '年' + (isArchive ? '·往年归档' : '·当年度') + '</span>' +
+                  credBadge(a) +
+                  '<span class="small muted">发布：' + (a.publishedAt ? esc(a.publishedAt) : '未注明') + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="kv-grid">' +
+                '<div><div class="kv-label">调剂名额</div><div>' + num(a.quota, a, " 人") + '</div></div>' +
+                '<div><div class="kv-label">截止时间</div><div>' + (a.deadline ? esc(a.deadline) : '<span class="na">暂无公开数据</span>') + '</div></div>' +
+                '<div><div class="kv-label">联系方式</div><div>' + (a.contact ? esc(a.contact) : '<span class="na">暂无公开数据</span>') + '</div></div>' +
+                '<div><div class="kv-label">信息来源</div><div>' + renderSourceCell(a) + '</div></div>' +
+              '</div>' +
+              '<div><div class="kv-label">调剂要求（分数 / 科目限制）</div><div>' + (a.requirements ? esc(a.requirements) : '<span class="na">暂无公开数据</span>') + '</div></div>' +
+            '</article>'
+          );
+        }
+
+        var html = "";
+        html += '<div class="section-heading">当年度调剂（' + currentYear + ' 年）<span class="badge layer-3">' + currentList.length + ' 条</span></div>';
+        if (currentList.length === 0) {
+          html += '<div class="panel empty-state" style="padding:20px;">当前筛选下暂无 ' + currentYear + ' 年调剂信息。</div>';
+        } else {
+          html += currentList.map(function (a) { return renderAdjCard(a, false); }).join("");
+        }
+
+        if (archiveList.length > 0) {
+          html += '<div class="section-heading">往年调剂归档 <span class="badge layer-1">' + archiveList.length + ' 条</span></div>';
+          html += archiveList.map(function (a) { return renderAdjCard(a, true); }).join("");
+        }
+
+        container.innerHTML = html;
+      }
+
+      /* ========================
+       * 13. 页面渲染：我的（收藏与设置 #/me）
+       * ======================== */
+      function renderMePage() {
+        var app = document.getElementById("app");
+        var favSchools = favState.schools.map(function (id) { return schoolMap.get(id); }).filter(Boolean);
+        var favMajors = favState.majors.map(resolveMajorByKey).filter(Boolean);
+        var curTheme = document.documentElement.getAttribute("data-theme") || "light";
+
+        var schoolsHtml = favSchools.length === 0
+          ? '<div class="empty-state" style="padding:20px;">暂无收藏院校，可在院校库或详情页点击 ☆ 收藏。</div>'
+          : '<div class="school-grid">' + favSchools.map(function (s) {
+              var layer = computeSchoolLayer(s);
+              return (
+                '<article class="school-card" data-href="#/school/' + esc(s.id) + '">' +
+                  '<div class="school-card-row1">' +
+                    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                      '<h3 class="school-name"><a href="#/school/' + esc(s.id) + '">' + esc(s.name) + '</a></h3>' +
+                      renderSchoolTags(s.tags) +
+                      '<span class="small muted">' + esc(s.province) + '</span>' +
+                    '</div>' +
+                    renderFavBtn("school", s.id) +
+                  '</div>' +
+                  '<div class="school-card-row2 school-sub">' +
+                    '<span>' + (Array.isArray(s.majors) ? s.majors.length : 0) + ' 个理工专业</span>' +
+                    renderLayerBadge(layer) +
+                  '</div>' +
+                '</article>'
+              );
+            }).join("") + '</div>';
+
+        var majorsHtml = favMajors.length === 0
+          ? '<div class="empty-state" style="padding:20px;">暂无收藏专业，可在专业库或院校详情页点击 ☆ 收藏。</div>'
+          : '<div class="school-grid">' + favMajors.map(function (it) {
+              var s = it.school;
+              var m = it.major;
+              var disc = inferDiscipline(m);
+              var checked = compareKeys.indexOf(it.key) >= 0 ? " checked" : "";
+              var href = "#/school/" + esc(s.id) + "?m=" + it.index;
+              return (
+                '<article class="school-card" data-href="' + href + '">' +
+                  '<div class="school-card-row1">' +
+                    '<div>' +
+                      '<div class="small muted">' + esc(s.name) + (m.college ? ' · ' + esc(m.college) : '') + '</div>' +
+                      '<h3 class="school-name">' + (m.code ? '<span class="code-mono">' + esc(m.code) + '</span>' : '') + '<a href="' + href + '">' + esc(m.name) + '</a></h3>' +
+                    '</div>' +
+                    renderFavBtn("major", it.key) +
+                  '</div>' +
+                  '<div class="tags-wrap">' +
+                    '<span class="badge tag-plain">' + esc(formatDiscipline(disc)) + '</span>' +
+                    renderDegreeBadge(m) +
+                  '</div>' +
+                  '<div class="school-card-foot">' +
+                    '<label class="compare-label"><input type="checkbox" data-compare-key="' + esc(it.key) + '"' + checked + ' />加入对比</label>' +
+                    '<a class="btn btn-sm" href="' + href + '">查看详情 →</a>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join("") + '</div>';
+
+        app.innerHTML =
+          '<section class="panel">' +
+            '<div class="panel-title"><span>我的收藏 · 院校（' + favSchools.length + '）</span></div>' +
+            schoolsHtml +
+          '</section>' +
+          '<section class="panel">' +
+            '<div class="panel-title"><span>我的收藏 · 专业（' + favMajors.length + '）</span></div>' +
+            majorsHtml +
+          '</section>' +
+          '<section class="panel">' +
+            '<div class="panel-title"><span>设置与工具</span></div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+              '<button type="button" class="btn" id="meThemeToggle">切换主题（当前：' + (curTheme === "dark" ? '深色' : '浅色') + '）</button>' +
+              '<button type="button" class="btn btn-danger" id="meClearCompare">清空对比（' + compareKeys.length + '）</button>' +
+              '<button type="button" class="btn btn-danger" id="meClearFav">清空收藏（' + (favSchools.length + favMajors.length) + '）</button>' +
+              '<a class="btn" href="#/about">数据说明与自检报告 →</a>' +
+            '</div>' +
+          '</section>';
+
+        document.getElementById("meThemeToggle").addEventListener("click", function () {
+          toggleTheme();
+          renderMePage();
+        });
+        document.getElementById("meClearCompare").addEventListener("click", function () {
+          compareKeys = [];
+          saveCompareKeys();
+          showToast("已清空对比列表");
+          renderMePage();
+        });
+        document.getElementById("meClearFav").addEventListener("click", function () {
+          favState = { schools: [], majors: [] };
+          saveFavs();
+          showToast("已清空收藏列表");
+          renderMePage();
+        });
+      }
+
+      /* ========================
+       * 14. 页面渲染：数据说明 (#/about)
+       * ======================== */
+      function renderAboutPage() {
+        var app = document.getElementById("app");
+        var totalSchools = DB.schools.length;
+        var count985 = 0, count211 = 0, l1 = 0, l2 = 0, l3 = 0, totalMajors = 0, totalHistory = 0;
+
+        schoolIndex.forEach(function (it) {
+          var tags = Array.isArray(it.school.tags) ? it.school.tags : [];
+          if (tags.indexOf("985") >= 0) count985++;
+          if (tags.indexOf("211") >= 0) count211++;
+          if (it.layer === 3) l3++;
+          else if (it.layer === 2) l2++;
+          else l1++;
+          var ms = Array.isArray(it.school.majors) ? it.school.majors : [];
+          totalMajors += ms.length;
+          ms.forEach(function (m) {
+            if (Array.isArray(m.history)) totalHistory += m.history.length;
+          });
+        });
+
+        var listSources = (DB.meta && Array.isArray(DB.meta.listSources)) ? DB.meta.listSources : [];
+        var listSourcesHtml = listSources.length === 0
+          ? '<span class="na">暂无</span>'
+          : '<ul>' + listSources.map(function (ls) {
+              var u = safeUrl(ls.url);
+              return '<li>' +
+                (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(ls.name) + '</a>' : esc(ls.name)) +
+                (ls.note ? ' <span class="small muted">（' + esc(ls.note) + '）</span>' : '') +
+              '</li>';
+            }).join("") + '</ul>';
+
+        var batchHtml = '<span class="na">暂无批次记录</span>';
+        if (DB.meta && DB.meta.batchProgress) {
+          var bp = DB.meta.batchProgress;
+          var rows = [];
+          if (bp.batch1) {
+            rows.push('<li><strong>第 1 批（39 所 985 理工科专业目录）：</strong>完整 ' + esc(bp.batch1.done) + ' 所，部分 ' + esc(bp.batch1.partial) + ' 所，暂未获取 ' + esc(bp.batch1.notFound) + ' 所（目标 ' + esc(bp.batch1.total) + ' 所）</li>');
+          }
+          if (bp.batch2) {
+            rows.push('<li><strong>第 2 批（39 所 985 复试线）：</strong>完整 ' + esc(bp.batch2.done) + ' 所，部分 ' + esc(bp.batch2.partial || 0) + ' 所，暂未获取 ' + esc(bp.batch2.notFound || 0) + ' 所（目标 ' + esc(bp.batch2.total) + ' 所）</li>');
+          }
+          if (bp.batch3) {
+            rows.push('<li><strong>第 3 批（非 985 的 211 理工科专业目录）：</strong>已完成 ' + esc(bp.batch3.done) + ' / ' + esc(bp.batch3.total) + '</li>');
+          }
+          if (bp.batch4) {
+            rows.push('<li><strong>第 4 批（211 复试线/录取人数与调剂信息）：</strong>已完成 ' + esc(bp.batch4.done) + ' / ' + esc(bp.batch4.total) + '</li>');
+          }
+          if (rows.length > 0) batchHtml = '<ul style="margin:0;padding-left:20px;">' + rows.join("") + '</ul>';
+        }
+
+        var validationHtml = validationIssues.length === 0
+          ? '<div class="banner success" style="margin:0;">启动自检通过：未发现重复院校 ID、悬空关联、缺失来源或缺失可信度标注的数据记录。</div>'
+          : '<div class="banner danger"><strong>发现 ' + validationIssues.length + ' 项数据规范问题：</strong><ul style="margin:8px 0 0;padding-left:20px;">' +
+              validationIssues.map(function (msg) { return '<li>' + esc(msg) + '</li>'; }).join("") +
+            '</ul></div>';
+
+        var templatesText = [
+          "// 1) 新增院校（加入 DB.schools）",
+          "{ id: \"\", name: \"\", province: \"\", city: \"\", tags: [], type: \"\", gradSchoolUrl: \"\", note: \"\", majors: [] }",
+          "",
+          "// 2) 新增专业（加入某院校的 majors）",
+          "{ code: \"\", name: \"\", college: \"\", discipline: \"\", degreeType: \"academic\", direction: [], subjects: [], subjectDetail: \"\", enrollPlan: null, catalogSource: { source: \"\", sourceUrl: \"\", updatedAt: \"\", credibility: \"official\", note: \"\" }, history: [] }",
+          "",
+          "// 3) 新增历年数据（加入某专业的 history）",
+          "{ year: null, scoreLine: null, scoreLineType: \"college\", scoreLineNote: \"\", applicants: null, admitted: null, statScope: \"\", source: \"\", sourceUrl: \"\", updatedAt: \"\", credibility: \"official\" }",
+          "",
+          "// 4) 新增调剂信息（加入 DB.adjustments）",
+          "{ year: null, schoolId: \"\", schoolName: \"\", province: \"\", college: \"\", majorCode: \"\", majorName: \"\", quota: null, requirements: \"\", contact: \"\", deadline: \"\", source: \"\", sourceUrl: \"\", publishedAt: \"\", credibility: \"official\" }"
+        ].join("\n");
+
+        app.innerHTML =
+          '<section class="panel">' +
+            '<div class="panel-title"><span>实时数据概览</span><span class="small muted">数据版本：' + esc((DB.meta && DB.meta.version) || "-") + ' ｜ 更新日期：' + esc((DB.meta && DB.meta.updatedAt) || "-") + '</span></div>' +
+            '<div class="stat-grid">' +
+              '<div class="stat-card"><div class="stat-num">' + totalSchools + '</div><div class="stat-label">收录院校总数</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + count985 + '</div><div class="stat-label">985 院校</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + count211 + '</div><div class="stat-label">211 院校</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + l3 + '</div><div class="stat-label">③有历年数据</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + l2 + '</div><div class="stat-label">②有专业目录</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + l1 + '</div><div class="stat-label">①空壳院校</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + totalMajors + '</div><div class="stat-label">已录入专业条数</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + totalHistory + '</div><div class="stat-label">历年数据记录数</div></div>' +
+              '<div class="stat-card"><div class="stat-num">' + (Array.isArray(DB.adjustments) ? DB.adjustments.length : 0) + '</div><div class="stat-label">调剂信息条数</div></div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="panel">' +
+            '<div class="panel-title"><span>分批录入进度</span></div>' +
+            batchHtml +
+          '</section>' +
+
+          '<section class="panel">' +
+            '<div class="panel-title"><span>启动数据校验报告</span></div>' +
+            validationHtml +
+          '</section>' +
+
+          '<section class="panel">' +
+            '<div class="panel-title"><span>数据可信度分级与真实性原则</span></div>' +
+            '<ol style="margin:0;padding-left:20px;">' +
+              '<li><span class="badge cred-official">官方</span>（<code>credibility: "official"</code>，绿色标记）：各高校研究生院/院系官网硕士招生专业目录、复试分数线通知、拟录取名单、研招网公开页面。优先级最高。</li>' +
+              '<li><span class="badge cred-media">媒体</span>（<code>credibility: "media"</code>，黄色标记）：学校官方公众号统计或主流教育媒体报道。</li>' +
+              '<li><span class="badge cred-social">社交平台来源，未经官方核实</span>（<code>credibility: "social"</code>，灰色标记）：仅用于官方未公开的补充信息（如民间统计报录比、调剂经验等）；可信度最低，若与官方数据冲突则以官方为准并删除社交版。</li>' +
+              '<li><strong>全站数值强制溯源：</strong>所有数值须同时具备 <code>source</code>、有效 <code>sourceUrl</code> 与 <code>credibility</code>；“暂无公开数据”表示官方未公开或尚未核实录入，绝不填估算值。</li>' +
+            '</ol>' +
+          '</section>' +
+
+          '<section class="panel">' +
+            '<div class="panel-title"><span>理工科平等分类体系与口径说明</span></div>' +
+            '<ul style="margin:0;padding-left:20px;">' +
+              '<li><strong>学科平等排序：</strong>覆盖理学（07）与工学（08）及理工交叉（14）全部 ' + DISCIPLINES.length + ' 个一级学科，严格按学科代码升序排列，不按热度排序、不突出任何方向。专业学位（085x/086x）按对应领域归入一级学科，并保留“学术学位 / 专业学位”独立筛选。</li>' +
+              '<li><strong>“（平台归类）”说明：</strong>当数据条目未显式指定 <code>discipline</code> 时，平台依据专业代码前缀或专业学位领域代码自动映射至对应一级学科，并在界面标注“（平台归类）”以区分。</li>' +
+              '<li><strong>三类分数线严禁混写：</strong><span class="badge line-national">国家线</span> / <span class="badge line-school">学校复试线</span> / <span class="badge line-college">学院（专业）复试线</span>分开标注；报考与录取人数须标明 <code>statScope</code> 统计口径。</li>' +
+              '<li><strong>调剂当年度规则：</strong>当前判定为 <strong>' + getCurrentAdjustYear() + ' 年</strong>，非当年度调剂自动灰显归档。</li>' +
+            '</ul>' +
+          '</section>' +
+
+          '<section class="panel">' +
+            '<div class="panel-title"><span>院校名单来源与口径说明</span></div>' +
+            listSourcesHtml +
+            '<p class="small" style="margin:8px 0 4px;"><strong>名单数量说明：</strong>' + esc((DB.meta && DB.meta.notes) || "无") + '</p>' +
+            '<p class="small muted" style="margin:0;">注：院校类型（综合类、理工类、师范类等）为本平台用于筛选检索的参考分类，不代表教育部正式分类。</p>' +
+          '</section>' +
+
+          '<section class="panel">' +
+            '<div class="panel-title"><span>数据更新方式（仅需修改 data.js）</span></div>' +
+            '<p class="small" style="margin:0 0 10px;">新增院校、补充专业目录/历年分数线或发布调剂信息时，只需编辑同目录下的 <code>data.js</code>，保存后刷新页面即可生效，无需修改代码。</p>' +
+            '<pre>' + esc(templatesText) + '</pre>' +
+          '</section>';
+      }
+
+      /* ========================
+       * 15. 路由与全局事件委托
+       * ======================== */
+      function parseHash() {
+        var hash = window.location.hash || "#/schools";
+        if (hash.indexOf("#/") !== 0) hash = "#/schools";
+        var raw = hash.slice(2);
+        var qIdx = raw.indexOf("?");
+        var path = qIdx >= 0 ? raw.slice(0, qIdx) : raw;
+        var queryStr = qIdx >= 0 ? raw.slice(qIdx + 1) : "";
+        var query = {};
+        if (queryStr) {
+          queryStr.split("&").forEach(function (pair) {
+            var kv = pair.split("=");
+            if (kv[0]) query[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || "");
+          });
+        }
+        var parts = path.split("/").filter(Boolean);
+        if (parts.length === 0 || parts[0] === "schools") return { name: "schools", param: "", query: query };
+        if (parts[0] === "majors") return { name: "majors", param: "", query: query };
+        if (parts[0] === "school" && parts[1]) return { name: "school", param: decodeURIComponent(parts[1]), query: query };
+        if (parts[0] === "compare") return { name: "compare", param: "", query: query };
+        if (parts[0] === "adjust") return { name: "adjust", param: "", query: query };
+        if (parts[0] === "me") return { name: "me", param: "", query: query };
+        if (parts[0] === "about") return { name: "about", param: "", query: query };
+        return { name: "schools", param: "", query: query };
+      }
+
+      function renderRoute() {
+        closeFilterDrawer();
+        disposeCharts();
+        pendingChartJobs = [];
+        currentRoute = parseHash();
+
+        var navLinks = document.querySelectorAll("#mainNav a[data-route], #bottomNav a[data-route]");
+        for (var i = 0; i < navLinks.length; i++) {
+          var r = navLinks[i].getAttribute("data-route");
+          var active = r === currentRoute.name || (r === "schools" && currentRoute.name === "school") || (r === "me" && currentRoute.name === "about");
+          navLinks[i].classList.toggle("active", active);
+        }
+
+        if (typeof DB === "undefined" || !DB || !Array.isArray(DB.schools)) {
+          document.getElementById("app").innerHTML =
+            '<div class="panel banner danger">未能加载 <code>data.js</code>，请确认 <code>data.js</code> 与 <code>index.html</code> 位于同一文件夹且语法正确。</div>';
+          return;
+        }
+
+        if (currentRoute.name === "schools") renderSchoolsPage();
+        else if (currentRoute.name === "majors") renderMajorsPage();
+        else if (currentRoute.name === "school") renderSchoolDetailPage(currentRoute.param, currentRoute.query.m);
+        else if (currentRoute.name === "compare") renderComparePage();
+        else if (currentRoute.name === "adjust") renderAdjustPage();
+        else if (currentRoute.name === "me") renderMePage();
+        else if (currentRoute.name === "about") renderAboutPage();
+
+        updateCompareUI();
+        if (!(currentRoute.name === "school" && currentRoute.query.m !== undefined)) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      document.addEventListener("change", function (e) {
+        var cb = e.target;
+        if (cb && cb.matches && cb.matches('input[type="checkbox"][data-compare-key]')) {
+          var key = cb.getAttribute("data-compare-key");
+          toggleCompareKey(key, cb);
+        }
+      });
+
+      document.addEventListener("click", function (e) {
+        var target = e.target;
+        if (!target || !target.closest) return;
+
+        var favSchoolBtn = target.closest("[data-fav-school]");
+        if (favSchoolBtn) {
+          e.stopPropagation();
+          var sid = favSchoolBtn.getAttribute("data-fav-school");
+          var activeS = toggleSchoolFav(sid);
+          favSchoolBtn.classList.toggle("active", activeS);
+          favSchoolBtn.textContent = activeS ? "★" : "☆";
+          if (currentRoute.name === "me") renderMePage();
+          return;
+        }
+
+        var favMajorBtn = target.closest("[data-fav-major]");
+        if (favMajorBtn) {
+          e.stopPropagation();
+          var mkey = favMajorBtn.getAttribute("data-fav-major");
+          var activeM = toggleMajorFav(mkey);
+          favMajorBtn.classList.toggle("active", activeM);
+          favMajorBtn.textContent = activeM ? "★" : "☆";
+          if (currentRoute.name === "me") renderMePage();
+          return;
+        }
+
+        var remBtn = target.closest("[data-remove-compare]");
+        if (remBtn) {
+          var key = remBtn.getAttribute("data-remove-compare");
+          var idx = compareKeys.indexOf(key);
+          if (idx >= 0) {
+            compareKeys.splice(idx, 1);
+            saveCompareKeys();
+            renderComparePage();
+          }
+          return;
+        }
+
+        // Whole clickable card (ignoring interactive elements)
+        if (!target.closest("a, button, input, label, select")) {
+          var card = target.closest("[data-href]");
+          if (card) {
+            var href = card.getAttribute("data-href");
+            if (href) window.location.hash = href;
+          }
+        }
+      });
+
+      var overlayEl = document.getElementById("filterOverlay");
+      if (overlayEl) overlayEl.addEventListener("click", closeFilterDrawer);
+
+      document.getElementById("trayClear").addEventListener("click", function () {
+        compareKeys = [];
+        saveCompareKeys();
+        if (currentRoute.name === "schools") renderSchoolResults();
+        else if (currentRoute.name === "majors") renderMajorsResults();
+        else if (currentRoute.name === "school") renderSchoolDetailPage(currentRoute.param);
+      });
+
+      window.addEventListener("hashchange", renderRoute);
+
+      /* ========================
+       * 16. 启动入口
+       * ======================== */
+      initTheme();
+      validateDB();
+      renderRoute();
+      setTimeout(loadEChartsAsync, 0);
+    })();
+  </script>
+</body>
+</html>
